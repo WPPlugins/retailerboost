@@ -27,11 +27,31 @@
     "vrm",
   ];
   function allowed() {
-    if (typeof win.wp_has_consent === "function")
-      return (
-        win.wp_has_consent("marketing") && win.wp_has_consent("statistics")
-      );
-    return config.consentMode === "not_required";
+    try {
+      if (
+        typeof win.wp_is_service_denied === "function" &&
+        win.wp_is_service_denied("retailerboost")
+      )
+        return false;
+      if (typeof win.wp_has_consent === "function") {
+        var consentType =
+          typeof win.wp_consent_type !== "undefined"
+            ? win.wp_consent_type
+            : win.wp_fallback_consent_type;
+        if (
+          (typeof consentType !== "string" || !consentType.trim()) &&
+          config.consentMode !== "not_required"
+        )
+          return false;
+        return (
+          win.wp_has_consent("marketing") === true &&
+          win.wp_has_consent("statistics") === true
+        );
+      }
+      return config.consentMode === "not_required";
+    } catch (error) {
+      return false;
+    }
   }
   function cookie(name, value, days) {
     try {
@@ -189,5 +209,10 @@
     });
   };
   doc.addEventListener("wp_listen_for_consent_change", win.retailerBoostFlush);
+  doc.addEventListener(
+    "wp_consent_api_status_change_service",
+    win.retailerBoostFlush,
+  );
+  doc.addEventListener("wp_consent_type_defined", win.retailerBoostFlush);
   win.retailerBoostFlush();
 })(window, document);

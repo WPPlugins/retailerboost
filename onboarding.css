@@ -1,0 +1,36 @@
+.rb-native{--rb-bg:#111827;--rb-panel:#1f2937;--rb-line:#374151;--rb-text:#fff;--rb-body:#d1d5db;--rb-muted:#9ca3af;--rb-blue:#247cff;color:var(--rb-body);font:14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--rb-bg);padding:24px;border-radius:12px}.rb-native *{box-sizing:border-box}.rb-native h3{color:var(--rb-text);font-size:22px;line-height:1.35;margin:0 0 18px}.rb-native button,.rb-native input,.rb-native select,.rb-native textarea{font:inherit}.rb-native .rb-button{border:1px solid var(--rb-line);background:var(--rb-panel);color:var(--rb-text);border-radius:7px;padding:10px 16px;cursor:pointer;margin:6px 10px 6px 0}.rb-native button:disabled{opacity:.45;cursor:default}.rb-native button:focus-visible,.rb-native input:focus-visible,.rb-native select:focus-visible,.rb-native textarea:focus-visible{outline:2px solid var(--rb-blue);outline-offset:3px}.rb-native-steps{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;max-width:100%;margin-bottom:18px;padding-bottom:8px}.rb-native-step{border:1px solid var(--rb-line);border-radius:6px;padding:8px 12px;background:var(--rb-panel);color:var(--rb-body);flex-shrink:0;cursor:pointer}.rb-native-step[aria-current=step]{border-color:var(--rb-blue);color:var(--rb-text)}.rb-native-lesson{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(180px,1fr);align-items:start;gap:26px}.rb-native-card{padding:24px;border:1px solid var(--rb-line);border-radius:12px;background:var(--rb-panel);min-width:0}.rb-native-mascot{margin:0;position:sticky;top:20px}.rb-native-mascot img{display:block;max-width:100%;width:100%;height:auto;object-fit:contain}.rb-native-points{padding-left:22px;margin:14px 0}.rb-native-points li{padding:5px 0}.rb-native .rb-muted{color:var(--rb-muted)}.rb-native-outcome{padding:12px 0;border-bottom:1px solid var(--rb-line)}.rb-native-outcome p{margin:6px 0}.rb-native .rb-field{display:flex;flex-direction:column;gap:8px;margin:18px 0}.rb-native input,.rb-native select,.rb-native textarea{border:1px solid var(--rb-line);border-radius:6px;background:var(--rb-bg);color:var(--rb-text);max-width:100%;padding:10px}.rb-native input[type=checkbox]{align-self:flex-start}.rb-native textarea{min-height:95px;resize:vertical}.rb-native .rb-notice{padding:14px;border:1px solid var(--rb-line);border-left:3px solid var(--rb-blue);border-radius:6px}.rb-native .rb-link{display:block;color:var(--rb-body);text-decoration:underline;margin-top:20px}.rb-native-actions{display:flex;justify-content:space-between;gap:15px;margin-top:16px}.rb-native-health{padding-left:20px}@media(max-width:700px){.rb-native{padding:14px}.rb-native-lesson{display:flex;flex-direction:column}.rb-native-card{padding:18px;width:100%}.rb-native-mascot{position:static;width:100%;max-width:390px;margin:auto}.rb-native-mascot img{max-height:320px}.rb-native h3{font-size:20px}}
+
+.rb-native-readiness{margin:12px 0 24px;padding:14px 18px;border:1px solid var(--rb-line);border-radius:8px}.rb-native-readiness summary{cursor:pointer;color:var(--rb-text);font-weight:600}.rb-native-readiness[open] summary{margin-bottom:12px}.rb-native .rb-native-card h3:focus{outline:none}.rb-native-step[aria-current=step]{background:var(--rb-blue);border-color:var(--rb-blue)}
+
+.rb-native-lesson--outcomes{grid-template-columns:1fr}.rb-native-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.rb-native-outcomes .rb-native-outcome{border-bottom:0;text-align:center}.rb-native-outcomes img{width:100%;max-width:190px;height:190px;object-fit:contain}.rb-native-outcomes h4{font-size:17px;color:var(--rb-text);margin:12px 0}.rb-native-countries{margin:18px 0}.rb-native-countries summary{cursor:pointer}@media(max-width:700px){.rb-native-outcomes{grid-template-columns:1fr}.rb-native-outcomes .rb-native-outcome{border-bottom:1px solid var(--rb-line)}}
+
+.rb-feed-interest{background:var(--rb-bg);border:1px solid var(--rb-line);border-radius:10px;padding:18px;margin:16px 0}
+.rb-feed-interest h4{font-size:18px;line-height:1.35;color:var(--rb-text);margin:0 0 12px}
+.rb-feed-interest p{margin:6px 0}
+.rb-feed-example{margin:12px 0;padding:12px;min-width:0;background:var(--rb-panel);border:1px solid var(--rb-line);border-radius:8px}
+.rb-feed-preview-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rb-feed-preview-head img{display:block;flex:none;width:56px;height:56px;object-fit:cover;border:1px solid var(--rb-line);border-radius:8px}
+.rb-feed-example .rb-feed-preview-label{margin:0;color:var(--rb-text);font-size:14px;font-weight:650;line-height:1.35}
+.rb-feed-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;line-height:1.45}
+.rb-feed-table th,.rb-feed-table td{padding:7px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-top:1px solid var(--rb-line)}
+.rb-feed-table thead th,.rb-feed-table thead td{border-top:0;padding-top:0;font-size:12px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--rb-muted)}
+.rb-feed-table thead td{width:60px}
+.rb-feed-table thead .rb-feed-after{color:#7fb2ff}
+.rb-feed-table tbody th{padding-left:0;font-size:12px;font-weight:600;color:var(--rb-muted)}
+.rb-feed-table td{color:var(--rb-body)}
+.rb-feed-table td.rb-feed-after{background:rgba(36,124,255,.12);color:var(--rb-text);font-weight:550}
+.rb-feed-table .rb-feed-missing{color:var(--rb-muted);font-style:italic}
+.rb-feed-example .rb-feed-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--rb-muted)}
+.rb-feed-benefits{list-style:disc;margin:12px 0;padding-left:20px}
+.rb-feed-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.rb-native .rb-feed-actions .rb-button{margin:0}
+.rb-native .rb-feed-yes{background:#1762cf;border-color:#247cff}
+.rb-feed-interest [hidden]{display:none}
+@media(max-width:480px){.rb-feed-interest{padding:12px}.rb-feed-example{padding:10px}.rb-feed-table th,.rb-feed-table td{padding:6px 5px}.rb-feed-table thead td{width:44px}.rb-feed-table thead th:not(.rb-feed-after){width:30%}.rb-feed-table tbody th{padding-left:0}}
+
+.rb-native-feed-offer{max-width:760px;margin:0 auto}
+.rb-native-feed-offer>p{margin:0 0 12px}
+.rb-native .rb-feed-scope-note{margin:12px 0 0}
+.rb-native-feed-offer .rb-feed-interest{background:none;border:0;border-radius:0;padding:0;margin:12px 0 0}
+@media(max-width:700px){.rb-native-feed-offer{max-width:none}}
+@media(max-width:480px){.rb-native-feed-offer{padding:12px}}

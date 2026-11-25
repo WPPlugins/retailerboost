@@ -92,6 +92,8 @@ final class RetailerBoost_Connection {
         $options['checks'] = is_array($body['checks'] ?? null) ? array_map('boolval', $body['checks']) : array();
         $options['enabled'] = $pending ? true : !empty($options['enabled']);
         RetailerBoost_Tracking::save($options);
+        if ($pending) RetailerBoost_Orders::resume();
+        else RetailerBoost_Orders::ensure_recovery();
         return true;
     }
     public static function poll(): void {
@@ -112,6 +114,7 @@ final class RetailerBoost_Connection {
         $options['enabled'] = false;
         $options['connection_disabled'] = true;
         RetailerBoost_Tracking::save($options);
+        wp_clear_scheduled_hook(RetailerBoost_Orders::RECOVERY_HOOK);
         $response = self::request('DELETE', 'connection');
         if (is_wp_error($response) || !in_array(wp_remote_retrieve_response_code($response), array(200, 401), true)) {
             self::back(__('Tracking is disabled locally. The remote disconnect failed; try Disconnect again to revoke the connection.', 'retailerboost'));
@@ -125,7 +128,8 @@ final class RetailerBoost_Connection {
         $options['connection_disabled'] = true;
         RetailerBoost_Tracking::save($options);
         if (!empty($options['secret'])) self::request('DELETE', 'connection');
-        if (function_exists('as_unschedule_all_actions')) as_unschedule_all_actions('retailerboost_send_order', array(), 'retailerboost');
-        wp_clear_scheduled_hook('retailerboost_send_order');
+        if (function_exists('as_unschedule_all_actions')) as_unschedule_all_actions('retailerboost_send_order');
+        wp_unschedule_hook('retailerboost_send_order');
+        wp_clear_scheduled_hook(RetailerBoost_Orders::RECOVERY_HOOK);
     }
 }

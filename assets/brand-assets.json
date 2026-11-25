@@ -1,0 +1,783 @@
+{
+  "releaseId": "2026.11.18.1",
+  "manifestUrl": "https://assets.retailerboost.com/releases/2026.11.18.1/manifest.json",
+  "manifestSha256": "55868ecb48cd2d41741edf0987fffb43b56593820b519d04b4cafac22f2d4fdf",
+  "assets": [
+    {
+      "sourcePath": "public/images/mascot/teacher-ghost-cap-v3.webp",
+      "id": "mascot.onboarding.teacher",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/teacher/2ea12aec491a26e4b1c3409285b7da7e8d09b3874932046404527a60f4a331e9/teacher-ghost-cap-v3.webp",
+      "sha256": "2ea12aec491a26e4b1c3409285b7da7e8d09b3874932046404527a60f4a331e9",
+      "bytes": 104436,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/outcome-scale-jetpack-v2.webp",
+      "id": "mascot.onboarding.outcome-scale-jetpack-v2",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/outcome-scale-jetpack-v2/4121c20236c8ef5e3a5dc2c0f9637c467f408a2ccaa9a580d8f41afbba3fe8ec/outcome-scale-jetpack-v2.webp",
+      "sha256": "4121c20236c8ef5e3a5dc2c0f9637c467f408a2ccaa9a580d8f41afbba3fe8ec",
+      "bytes": 26904,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/outcome-pause-control-approved.webp",
+      "id": "mascot.onboarding.outcome-pause-control-approved",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/outcome-pause-control-approved/f121fdfaad798e20cd67dbcc7c9456e756a54bf67f05ba03f8475c698fe90b6b/outcome-pause-control-approved.webp",
+      "sha256": "f121fdfaad798e20cd67dbcc7c9456e756a54bf67f05ba03f8475c698fe90b6b",
+      "bytes": 22970,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/retailerboost-white-ghost-v2.webp",
+      "id": "mascot.onboarding.base",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/base/e65db0d1803700baa5ff3b76fd21a280766ed18a2163d5c155bf1f80118a0c68/retailerboost-white-ghost-v2.webp",
+      "sha256": "e65db0d1803700baa5ff3b76fd21a280766ed18a2163d5c155bf1f80118a0c68",
+      "bytes": 18486,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/outcome-stuck-approved.webp",
+      "id": "mascot.onboarding.outcome-stuck-approved",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/outcome-stuck-approved/f0525c88309f00a4dc078892489c13f8f507f776c0c8b2fd75e39d7340f54f05/outcome-stuck-approved.webp",
+      "sha256": "f0525c88309f00a4dc078892489c13f8f507f776c0c8b2fd75e39d7340f54f05",
+      "bytes": 28712,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/investor-ghost-clean.webp",
+      "id": "mascot.onboarding.investor",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/investor/d202ca83512644f2bab1142783e95f3c3a10148b1cb70eff6ca803d325b29b25/investor-ghost-clean.webp",
+      "sha256": "d202ca83512644f2bab1142783e95f3c3a10148b1cb70eff6ca803d325b29b25",
+      "bytes": 22220,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/requirements-height-ghost-v2.webp",
+      "id": "mascot.onboarding.requirements",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/requirements/0d97e11b8944e6e478bec4e5ab1eccc05d6160652501a6b79bd755c6f21ad908/requirements-height-ghost-v2.webp",
+      "sha256": "0d97e11b8944e6e478bec4e5ab1eccc05d6160652501a6b79bd755c6f21ad908",
+      "bytes": 26624,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/billing-ghost-transparent-v5.webp",
+      "id": "mascot.onboarding.billing",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/billing/4052bf8a8f18aa24a04a64bd56e55b316cd406b11ba47a12017385af043e03f3/billing-ghost-transparent-v5.webp",
+      "sha256": "4052bf8a8f18aa24a04a64bd56e55b316cd406b11ba47a12017385af043e03f3",
+      "bytes": 46498,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/connect-google-left-v2.webp",
+      "id": "mascot.onboarding.connect-google",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/connect-google/6ac83a0028ae81e88ebf15ab64c5787463301f43df819494bbd75a1a13aeca30/connect-google-left-v2.webp",
+      "sha256": "6ac83a0028ae81e88ebf15ab64c5787463301f43df819494bbd75a1a13aeca30",
+      "bytes": 23926,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/select-merchant-center-ghost-approved.webp",
+      "id": "mascot.onboarding.merchant-center",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/merchant-center/1696fbdaf43d3a7e484eca2133edae1123879d2d5b8c708d0ef9ac967ab3f045/select-merchant-center-ghost-approved.webp",
+      "sha256": "1696fbdaf43d3a7e484eca2133edae1123879d2d5b8c708d0ef9ac967ab3f045",
+      "bytes": 35932,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/tourist-ghost-approved.webp",
+      "id": "mascot.onboarding.tourist",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/tourist/794e34b4a9fc3be27e64c9fad5f94d8700ce4490f8dda46a3721d58fd5653695/tourist-ghost-approved.webp",
+      "sha256": "794e34b4a9fc3be27e64c9fad5f94d8700ce4490f8dda46a3721d58fd5653695",
+      "bytes": 39480,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/select-campaign-ghost-approved.webp",
+      "id": "mascot.onboarding.campaign",
+      "url": "https://assets.retailerboost.com/v1/mascots/onboarding/campaign/050692e13e55f69797a7bd774c81e83339aae24c14dd386239f5a3bde629427a/select-campaign-ghost-approved.webp",
+      "sha256": "050692e13e55f69797a7bd774c81e83339aae24c14dd386239f5a3bde629427a",
+      "bytes": 29340,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/RetailerBoost-Logo-Light.png",
+      "id": "brand.logo.wordmark.light",
+      "url": "https://assets.retailerboost.com/v1/brand/wordmark-light/d6c38a7c8091435f7fb6ca0638c7a4d108c33fd13b28a7bcef880f96f6af55f8/retailerboost-logo-light.png",
+      "sha256": "d6c38a7c8091435f7fb6ca0638c7a4d108c33fd13b28a7bcef880f96f6af55f8",
+      "bytes": 23601,
+      "mime": "image/png"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/AE.webp",
+      "id": "mascot.country.AE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ae/58ad20ef3f5c9259ba3f36557af0885e3050aba77cb56db1e3faa8238a715e32/ae.webp",
+      "sha256": "58ad20ef3f5c9259ba3f36557af0885e3050aba77cb56db1e3faa8238a715e32",
+      "bytes": 28132,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/AR.webp",
+      "id": "mascot.country.AR",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ar/889e96afb16ff2deb5cb7bfd22b970771d528c0510b3fc4f1763eb6a89a01f15/ar.webp",
+      "sha256": "889e96afb16ff2deb5cb7bfd22b970771d528c0510b3fc4f1763eb6a89a01f15",
+      "bytes": 49796,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/AT.webp",
+      "id": "mascot.country.AT",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/at/11c382bb03148a754daf72bd9053037178b491c638fa84d5bf4e46a8d8defd21/at.webp",
+      "sha256": "11c382bb03148a754daf72bd9053037178b491c638fa84d5bf4e46a8d8defd21",
+      "bytes": 35874,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/AU.webp",
+      "id": "mascot.country.AU",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/au/5325abbedd1b548a11345557557f91ab546f42eda3d4333da0d82db6ffdaacbf/au.webp",
+      "sha256": "5325abbedd1b548a11345557557f91ab546f42eda3d4333da0d82db6ffdaacbf",
+      "bytes": 34964,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/BA.webp",
+      "id": "mascot.country.BA",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ba/ce81d746a749f8a15f794d7a557d124aa0cbf7806be5646de95389a46742ed9b/ba.webp",
+      "sha256": "ce81d746a749f8a15f794d7a557d124aa0cbf7806be5646de95389a46742ed9b",
+      "bytes": 35156,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/BE.webp",
+      "id": "mascot.country.BE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/be/267f90d6a9039417176de046613491ab49c718f8b2207eb755fdbb40573ee2ad/be.webp",
+      "sha256": "267f90d6a9039417176de046613491ab49c718f8b2207eb755fdbb40573ee2ad",
+      "bytes": 53224,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/BG.webp",
+      "id": "mascot.country.BG",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/bg/bbed60a8f03d6834a5f6c84f4ddf5d37fe7747d3e8f25cd9b2de03d7b4013f9d/bg.webp",
+      "sha256": "bbed60a8f03d6834a5f6c84f4ddf5d37fe7747d3e8f25cd9b2de03d7b4013f9d",
+      "bytes": 44888,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/BH.webp",
+      "id": "mascot.country.BH",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/bh/3ab3837b0203ddfa1e4a69a79fbb8ae0ce2f6a94f015f3b49a9054bfbe66329f/bh.webp",
+      "sha256": "3ab3837b0203ddfa1e4a69a79fbb8ae0ce2f6a94f015f3b49a9054bfbe66329f",
+      "bytes": 37688,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/BR.webp",
+      "id": "mascot.country.BR",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/br/35cd7367382f745d83ad0887013974b8ebb173e2fdd0906d6cfb51bfbade2189/br.webp",
+      "sha256": "35cd7367382f745d83ad0887013974b8ebb173e2fdd0906d6cfb51bfbade2189",
+      "bytes": 32316,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/CA.webp",
+      "id": "mascot.country.CA",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ca/695b31828798ce0c1ba28a5d59e8c4d0ee71dd399f0a65e9056db027e402f740/ca.webp",
+      "sha256": "695b31828798ce0c1ba28a5d59e8c4d0ee71dd399f0a65e9056db027e402f740",
+      "bytes": 45806,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/CH.webp",
+      "id": "mascot.country.CH",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ch/5ba92c7dd4d9bb61d4131968a6e1730ce0c0897dfe70b628fa620f9086859fd1/ch.webp",
+      "sha256": "5ba92c7dd4d9bb61d4131968a6e1730ce0c0897dfe70b628fa620f9086859fd1",
+      "bytes": 38454,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/CL.webp",
+      "id": "mascot.country.CL",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/cl/56f7aa22da78e9ecc2f824e7303215025ed7f46128cb6f68e20e806cf3a86373/cl.webp",
+      "sha256": "56f7aa22da78e9ecc2f824e7303215025ed7f46128cb6f68e20e806cf3a86373",
+      "bytes": 48066,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/CO.webp",
+      "id": "mascot.country.CO",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/co/b241c52c04b348409da65686a9f2b2efcfc8885829074f18af105f4ef8a2fcc3/co.webp",
+      "sha256": "b241c52c04b348409da65686a9f2b2efcfc8885829074f18af105f4ef8a2fcc3",
+      "bytes": 45278,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/CY.webp",
+      "id": "mascot.country.CY",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/cy/a63b36105a8dc7fdee06704375fbc6f0d8ac58203279cbc7329ee83c48e2d5d0/cy.webp",
+      "sha256": "a63b36105a8dc7fdee06704375fbc6f0d8ac58203279cbc7329ee83c48e2d5d0",
+      "bytes": 36180,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/CZ.webp",
+      "id": "mascot.country.CZ",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/cz/cd5c911e3c0c8b16ac2c8e15d338027f2e11530c0f3beac88caa8fe99a6e5637/cz.webp",
+      "sha256": "cd5c911e3c0c8b16ac2c8e15d338027f2e11530c0f3beac88caa8fe99a6e5637",
+      "bytes": 36412,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/DE.webp",
+      "id": "mascot.country.DE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/de/1bcf46c40de74e7acf585c1d324c6c8fa656fc78119a9908b8c3bece1331e310/de.webp",
+      "sha256": "1bcf46c40de74e7acf585c1d324c6c8fa656fc78119a9908b8c3bece1331e310",
+      "bytes": 40474,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/DK.webp",
+      "id": "mascot.country.DK",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/dk/466a82122e185ceb1fef2ad0a0a700b66d6eac6f381b43f06c3059f0b9745aa5/dk.webp",
+      "sha256": "466a82122e185ceb1fef2ad0a0a700b66d6eac6f381b43f06c3059f0b9745aa5",
+      "bytes": 35396,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/EC.webp",
+      "id": "mascot.country.EC",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ec/f4a512da92731310137d4013dc170b25f542d045b991527e284da5c39ecebf60/ec.webp",
+      "sha256": "f4a512da92731310137d4013dc170b25f542d045b991527e284da5c39ecebf60",
+      "bytes": 45606,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/EE.webp",
+      "id": "mascot.country.EE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ee/1afb71a1745c88df0b7721608999dd5620c9dd7009849b83871ffcde271323de/ee.webp",
+      "sha256": "1afb71a1745c88df0b7721608999dd5620c9dd7009849b83871ffcde271323de",
+      "bytes": 35722,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/EG.webp",
+      "id": "mascot.country.EG",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/eg/80804a9c62ee5dd5d8bbac99539f6a0a8d5cef738c040052a1dfed14912e467f/eg.webp",
+      "sha256": "80804a9c62ee5dd5d8bbac99539f6a0a8d5cef738c040052a1dfed14912e467f",
+      "bytes": 29488,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/ES.webp",
+      "id": "mascot.country.ES",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/es/57b783c6925fe8334398e88277937375a99b1a6bbc1e811e4715bfeadf81b278/es.webp",
+      "sha256": "57b783c6925fe8334398e88277937375a99b1a6bbc1e811e4715bfeadf81b278",
+      "bytes": 40456,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/ET.webp",
+      "id": "mascot.country.ET",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/et/6883cec289abcf06c00abb12d721e29833d62c7883273d8cd307715bcf87287a/et.webp",
+      "sha256": "6883cec289abcf06c00abb12d721e29833d62c7883273d8cd307715bcf87287a",
+      "bytes": 38546,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/FI.webp",
+      "id": "mascot.country.FI",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/fi/426bf127ebeeff7af9e30df50a1e95c1d6a424afc1a571b1c48ca1ac71f24bd0/fi.webp",
+      "sha256": "426bf127ebeeff7af9e30df50a1e95c1d6a424afc1a571b1c48ca1ac71f24bd0",
+      "bytes": 41636,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/FR.webp",
+      "id": "mascot.country.FR",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/fr/125357ba737305273fc1f9ce48fcca86606a3b7267160207a985e550b0c91779/fr.webp",
+      "sha256": "125357ba737305273fc1f9ce48fcca86606a3b7267160207a985e550b0c91779",
+      "bytes": 38150,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/GB.webp",
+      "id": "mascot.country.GB",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/gb/4177cfb3b1efc1ff136e757b99379eb9d02ad012a9f88d87f19b1b73ad8c4786/gb.webp",
+      "sha256": "4177cfb3b1efc1ff136e757b99379eb9d02ad012a9f88d87f19b1b73ad8c4786",
+      "bytes": 43688,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/GE.webp",
+      "id": "mascot.country.GE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ge/318a25d1d41829df11d2916620e9666efac168d5718802cb6ea4d3d8c3410bda/ge.webp",
+      "sha256": "318a25d1d41829df11d2916620e9666efac168d5718802cb6ea4d3d8c3410bda",
+      "bytes": 37496,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/GH.webp",
+      "id": "mascot.country.GH",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/gh/d6eaa47f3d050409818762d74733d26598c7bef3353e718323271650c92b15ca/gh.webp",
+      "sha256": "d6eaa47f3d050409818762d74733d26598c7bef3353e718323271650c92b15ca",
+      "bytes": 46760,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/GR.webp",
+      "id": "mascot.country.GR",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/gr/3bcd04e92459a0204f9bc5a26b099c2c9fd07871af536036058889a75e694538/gr.webp",
+      "sha256": "3bcd04e92459a0204f9bc5a26b099c2c9fd07871af536036058889a75e694538",
+      "bytes": 47800,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/HK.webp",
+      "id": "mascot.country.HK",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/hk/fd0733d819a073aaf60ad4db6e92657d4c5876a2c8b632f58b0c14eb74a2cc3a/hk.webp",
+      "sha256": "fd0733d819a073aaf60ad4db6e92657d4c5876a2c8b632f58b0c14eb74a2cc3a",
+      "bytes": 31514,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/HR.webp",
+      "id": "mascot.country.HR",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/hr/d3e046f6fccbeb7900119ec3be667f7be9a39db898e9a6560876f902c71b8e58/hr.webp",
+      "sha256": "d3e046f6fccbeb7900119ec3be667f7be9a39db898e9a6560876f902c71b8e58",
+      "bytes": 38694,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/HU.webp",
+      "id": "mascot.country.HU",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/hu/dd782eb800df87f57ddace40576fe483811f8e53090b3fa36bbaa0e7c03154ff/hu.webp",
+      "sha256": "dd782eb800df87f57ddace40576fe483811f8e53090b3fa36bbaa0e7c03154ff",
+      "bytes": 33300,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/ID.webp",
+      "id": "mascot.country.ID",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/id/77a3d58c037b0d25334f05ed15f5e3bc4bdcea3e4682b7039ba558797ed593ba/id.webp",
+      "sha256": "77a3d58c037b0d25334f05ed15f5e3bc4bdcea3e4682b7039ba558797ed593ba",
+      "bytes": 48050,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/IE.webp",
+      "id": "mascot.country.IE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ie/cb07e01368c4f2537bd03a2df9b66ce878653168c72fdbaaa8c0061fe5948673/ie.webp",
+      "sha256": "cb07e01368c4f2537bd03a2df9b66ce878653168c72fdbaaa8c0061fe5948673",
+      "bytes": 47208,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/IL.webp",
+      "id": "mascot.country.IL",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/il/08d7c7c74b2349dc495c8d6a11f2fc6676cec9c5c9d4acd44f65e0c1d385d120/il.webp",
+      "sha256": "08d7c7c74b2349dc495c8d6a11f2fc6676cec9c5c9d4acd44f65e0c1d385d120",
+      "bytes": 38924,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/IN.webp",
+      "id": "mascot.country.IN",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/in/b26504b8ac54a5d5efd259ff34c2ea9e5592a4565415e018facb05d71db46c73/in.webp",
+      "sha256": "b26504b8ac54a5d5efd259ff34c2ea9e5592a4565415e018facb05d71db46c73",
+      "bytes": 40382,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/IT.webp",
+      "id": "mascot.country.IT",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/it/c5d0e8987330b867f21e555db5bf6fcefb5ad7e6c6a0d97a7ed8aeb4ef06ee67/it.webp",
+      "sha256": "c5d0e8987330b867f21e555db5bf6fcefb5ad7e6c6a0d97a7ed8aeb4ef06ee67",
+      "bytes": 32042,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/JO.webp",
+      "id": "mascot.country.JO",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/jo/f3b98ca8a3813cfc363dfcb1e059f958753a8eccb0e04fa7b1b7027941ccf3b5/jo.webp",
+      "sha256": "f3b98ca8a3813cfc363dfcb1e059f958753a8eccb0e04fa7b1b7027941ccf3b5",
+      "bytes": 36732,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/JP.webp",
+      "id": "mascot.country.JP",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/jp/52892e5240fb84b9a1f2afdcc5bbea73932283dd43649cd2c406d5289d3e1448/jp.webp",
+      "sha256": "52892e5240fb84b9a1f2afdcc5bbea73932283dd43649cd2c406d5289d3e1448",
+      "bytes": 37462,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/KE.webp",
+      "id": "mascot.country.KE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ke/ac5c04e5ed28e95ad4189f718289e68f56a5bb06e6232b0d336795a49e99b5bb/ke.webp",
+      "sha256": "ac5c04e5ed28e95ad4189f718289e68f56a5bb06e6232b0d336795a49e99b5bb",
+      "bytes": 32640,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/KR.webp",
+      "id": "mascot.country.KR",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/kr/0202b5c77da70e57afa66c79fed369b0783d0d2e33406f230244c0f3d9a6ecec/kr.webp",
+      "sha256": "0202b5c77da70e57afa66c79fed369b0783d0d2e33406f230244c0f3d9a6ecec",
+      "bytes": 30142,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/KW.webp",
+      "id": "mascot.country.KW",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/kw/bb48d0cd5bf5901212fb83d0e0bd254898381c06139cf350f12e396957998e41/kw.webp",
+      "sha256": "bb48d0cd5bf5901212fb83d0e0bd254898381c06139cf350f12e396957998e41",
+      "bytes": 29362,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/KZ.webp",
+      "id": "mascot.country.KZ",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/kz/2964e989e109d3eb4090bb943545dd7d1375647477fcf7e26fa9ceb9a2b94d03/kz.webp",
+      "sha256": "2964e989e109d3eb4090bb943545dd7d1375647477fcf7e26fa9ceb9a2b94d03",
+      "bytes": 45528,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/LB.webp",
+      "id": "mascot.country.LB",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/lb/b7198216ec057d6718963547854139a914b0325da5dd82805f3eee371919224b/lb.webp",
+      "sha256": "b7198216ec057d6718963547854139a914b0325da5dd82805f3eee371919224b",
+      "bytes": 38304,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/LI.webp",
+      "id": "mascot.country.LI",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/li/94f487ee611f8c3e8d99af5363dae286c62d8b1e0af5114ab222191a41cdb5db/li.webp",
+      "sha256": "94f487ee611f8c3e8d99af5363dae286c62d8b1e0af5114ab222191a41cdb5db",
+      "bytes": 44406,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/LT.webp",
+      "id": "mascot.country.LT",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/lt/996fac9b4215c57304ae115ef29a82fe750a92cedc6df4065d64fc8f0e8d82c1/lt.webp",
+      "sha256": "996fac9b4215c57304ae115ef29a82fe750a92cedc6df4065d64fc8f0e8d82c1",
+      "bytes": 43402,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/LU.webp",
+      "id": "mascot.country.LU",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/lu/f85a91ba4e5d97a81e6d0330d9bfec1266d5bebb20f07c66ff85e42b40cae749/lu.webp",
+      "sha256": "f85a91ba4e5d97a81e6d0330d9bfec1266d5bebb20f07c66ff85e42b40cae749",
+      "bytes": 43018,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/LV.webp",
+      "id": "mascot.country.LV",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/lv/9621c538441d597a83228229732b9d0737d633799f12d3bc56b3be2ffe1be812/lv.webp",
+      "sha256": "9621c538441d597a83228229732b9d0737d633799f12d3bc56b3be2ffe1be812",
+      "bytes": 43326,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/MD.webp",
+      "id": "mascot.country.MD",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/md/0e17c4f4ccb2e132b63d665c4e80afba69f16cd03622d7364d1101de1a2a9086/md.webp",
+      "sha256": "0e17c4f4ccb2e132b63d665c4e80afba69f16cd03622d7364d1101de1a2a9086",
+      "bytes": 45678,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/ME.webp",
+      "id": "mascot.country.ME",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/me/9f204c9586ddd2ca8d9f7b25f30408415bfa35e1b89145a9f03ed4d5c2be1248/me.webp",
+      "sha256": "9f204c9586ddd2ca8d9f7b25f30408415bfa35e1b89145a9f03ed4d5c2be1248",
+      "bytes": 33930,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/MK.webp",
+      "id": "mascot.country.MK",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/mk/cd53bd0221147ab4cd7e2b974240ad34ba71f1dee4b04f08f9b2c14d3301d0ff/mk.webp",
+      "sha256": "cd53bd0221147ab4cd7e2b974240ad34ba71f1dee4b04f08f9b2c14d3301d0ff",
+      "bytes": 39568,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/MT.webp",
+      "id": "mascot.country.MT",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/mt/8724739f0f0003f66043395e65adab5043097bbd569362d6884974536f332c1e/mt.webp",
+      "sha256": "8724739f0f0003f66043395e65adab5043097bbd569362d6884974536f332c1e",
+      "bytes": 37082,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/MU.webp",
+      "id": "mascot.country.MU",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/mu/835b905626666a0d8291045fc6ecd05ab3338061cf873215ab481da239d1158c/mu.webp",
+      "sha256": "835b905626666a0d8291045fc6ecd05ab3338061cf873215ab481da239d1158c",
+      "bytes": 31968,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/MX.webp",
+      "id": "mascot.country.MX",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/mx/04bb86e9dc1ccae3ca3b93240b06859263b28476bfc6fd807b60540cb4220546/mx.webp",
+      "sha256": "04bb86e9dc1ccae3ca3b93240b06859263b28476bfc6fd807b60540cb4220546",
+      "bytes": 48886,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/MY.webp",
+      "id": "mascot.country.MY",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/my/f4e351736ae15e3f327efd56ba5b030e865e5c6c9dcdde9060fa9832154f619f/my.webp",
+      "sha256": "f4e351736ae15e3f327efd56ba5b030e865e5c6c9dcdde9060fa9832154f619f",
+      "bytes": 59778,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/NG.webp",
+      "id": "mascot.country.NG",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ng/2976782c63d88958e8721c8b6dd469cbef99a099b9fd4512c4b43879f475b36c/ng.webp",
+      "sha256": "2976782c63d88958e8721c8b6dd469cbef99a099b9fd4512c4b43879f475b36c",
+      "bytes": 44794,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/NL.webp",
+      "id": "mascot.country.NL",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/nl/ed9d86bfb11a4d375019f302faae8ce45693e51f8b7d3c9f04dcd79f96660d9a/nl.webp",
+      "sha256": "ed9d86bfb11a4d375019f302faae8ce45693e51f8b7d3c9f04dcd79f96660d9a",
+      "bytes": 37430,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/NO.webp",
+      "id": "mascot.country.NO",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/no/a5a4f29bfde92296994b8d36f4c7a7498451e7ae7cab137a145f4a21b2624e65/no.webp",
+      "sha256": "a5a4f29bfde92296994b8d36f4c7a7498451e7ae7cab137a145f4a21b2624e65",
+      "bytes": 50696,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/NZ.webp",
+      "id": "mascot.country.NZ",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/nz/b8f73aed5ec5efa63cff6fc1e23220e30afc8f288af7c56864f81d63e46e0066/nz.webp",
+      "sha256": "b8f73aed5ec5efa63cff6fc1e23220e30afc8f288af7c56864f81d63e46e0066",
+      "bytes": 48634,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/OM.webp",
+      "id": "mascot.country.OM",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/om/1dec1e17e7d0cb39cd784bbc0a41f6db542dd4ae44d4957f27e1939fccde7365/om.webp",
+      "sha256": "1dec1e17e7d0cb39cd784bbc0a41f6db542dd4ae44d4957f27e1939fccde7365",
+      "bytes": 34432,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/PE.webp",
+      "id": "mascot.country.PE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/pe/c2d95cc6400d994eb0811a7366f15c2ead5155520e1f32c0a0aaa50503c7c68e/pe.webp",
+      "sha256": "c2d95cc6400d994eb0811a7366f15c2ead5155520e1f32c0a0aaa50503c7c68e",
+      "bytes": 57420,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/PH.webp",
+      "id": "mascot.country.PH",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ph/195920ea97ee7f78dbb5ade284a084224afbae71217d0f58d60cd11e0d2dbcfa/ph.webp",
+      "sha256": "195920ea97ee7f78dbb5ade284a084224afbae71217d0f58d60cd11e0d2dbcfa",
+      "bytes": 37356,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/PL.webp",
+      "id": "mascot.country.PL",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/pl/e48bf55349fcd5d8a52efd7af3e9f6a3c13e078b5e23782a807cb2f404618f05/pl.webp",
+      "sha256": "e48bf55349fcd5d8a52efd7af3e9f6a3c13e078b5e23782a807cb2f404618f05",
+      "bytes": 35752,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/PT.webp",
+      "id": "mascot.country.PT",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/pt/f62282b023d46180a42283e2709df58c0a8b7f7ad6b94f24b970b4cfac47cdef/pt.webp",
+      "sha256": "f62282b023d46180a42283e2709df58c0a8b7f7ad6b94f24b970b4cfac47cdef",
+      "bytes": 36980,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/PY.webp",
+      "id": "mascot.country.PY",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/py/8d76b84b329aa418b11c76851f35dce6a94fdb73601fa703c6466af6a33bef69/py.webp",
+      "sha256": "8d76b84b329aa418b11c76851f35dce6a94fdb73601fa703c6466af6a33bef69",
+      "bytes": 64982,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/RO.webp",
+      "id": "mascot.country.RO",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ro/847d399f4e60e5078bf2022bee953f88d78ffb7e594a4e9387c671c068479b2d/ro.webp",
+      "sha256": "847d399f4e60e5078bf2022bee953f88d78ffb7e594a4e9387c671c068479b2d",
+      "bytes": 42582,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/RS.webp",
+      "id": "mascot.country.RS",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/rs/bc6c0176613a3f66f2f09e3a29950df4b22a513a3179352a32f170bddca23f91/rs.webp",
+      "sha256": "bc6c0176613a3f66f2f09e3a29950df4b22a513a3179352a32f170bddca23f91",
+      "bytes": 42312,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/SA.webp",
+      "id": "mascot.country.SA",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/sa/2dd8d3e55f4d7135b7dfe9817fb4a1e78b61d4c815a173c716f126639b0da232/sa.webp",
+      "sha256": "2dd8d3e55f4d7135b7dfe9817fb4a1e78b61d4c815a173c716f126639b0da232",
+      "bytes": 44480,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/SE.webp",
+      "id": "mascot.country.SE",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/se/1d9383bf0de468414089bddf1221f4a5d1ab358fcb570e9322fd7685871d4c04/se.webp",
+      "sha256": "1d9383bf0de468414089bddf1221f4a5d1ab358fcb570e9322fd7685871d4c04",
+      "bytes": 41300,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/SG.webp",
+      "id": "mascot.country.SG",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/sg/f3b98406d78e9fef302b5b4f26c9e01d85dccac42961f82164703ef4863db9bf/sg.webp",
+      "sha256": "f3b98406d78e9fef302b5b4f26c9e01d85dccac42961f82164703ef4863db9bf",
+      "bytes": 43450,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/SI.webp",
+      "id": "mascot.country.SI",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/si/d32dc110c09d61433f30ca3db10bb6addce0fd24da6fb040f038d43be77199c0/si.webp",
+      "sha256": "d32dc110c09d61433f30ca3db10bb6addce0fd24da6fb040f038d43be77199c0",
+      "bytes": 38366,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/SK.webp",
+      "id": "mascot.country.SK",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/sk/3247018d28fdcfd4bd2de62639fb12f13ee22e469425285cc0ec89cd09f92af3/sk.webp",
+      "sha256": "3247018d28fdcfd4bd2de62639fb12f13ee22e469425285cc0ec89cd09f92af3",
+      "bytes": 32250,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/TH.webp",
+      "id": "mascot.country.TH",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/th/66d627bde3f58aa6ca46dbfb38214fab6b154067c0c82129045832c2cd0206c3/th.webp",
+      "sha256": "66d627bde3f58aa6ca46dbfb38214fab6b154067c0c82129045832c2cd0206c3",
+      "bytes": 36542,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/TR.webp",
+      "id": "mascot.country.TR",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/tr/d6eb290c1fc04146e812717dc71d7888d892f96b04b4be3c98faa8cc84b7fc2e/tr.webp",
+      "sha256": "d6eb290c1fc04146e812717dc71d7888d892f96b04b4be3c98faa8cc84b7fc2e",
+      "bytes": 43878,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/TW.webp",
+      "id": "mascot.country.TW",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/tw/97f9000b17f345445d710b63d1d96e21423905f5666788bc283e104dad3aeefa/tw.webp",
+      "sha256": "97f9000b17f345445d710b63d1d96e21423905f5666788bc283e104dad3aeefa",
+      "bytes": 30358,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/TZ.webp",
+      "id": "mascot.country.TZ",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/tz/573e4fa33b4738d663836fed05459cfff941587fc5dc0928a63deae4d182d2f6/tz.webp",
+      "sha256": "573e4fa33b4738d663836fed05459cfff941587fc5dc0928a63deae4d182d2f6",
+      "bytes": 46964,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/UA.webp",
+      "id": "mascot.country.UA",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ua/93acd9500ed338ac80472f27ae339b1678fa4ece507ca6a48d505e4346e35b71/ua.webp",
+      "sha256": "93acd9500ed338ac80472f27ae339b1678fa4ece507ca6a48d505e4346e35b71",
+      "bytes": 37044,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/UG.webp",
+      "id": "mascot.country.UG",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/ug/634f49ab231097bec6a17dee54d4c6d8be94045a620dca5262e0d1b31b441073/ug.webp",
+      "sha256": "634f49ab231097bec6a17dee54d4c6d8be94045a620dca5262e0d1b31b441073",
+      "bytes": 33478,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/US.webp",
+      "id": "mascot.country.US",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/us/593ef3b04ef0fab98ed667f9227406d13c0a7eb5d21d1a18ee1d3408eda4a79a/us.webp",
+      "sha256": "593ef3b04ef0fab98ed667f9227406d13c0a7eb5d21d1a18ee1d3408eda4a79a",
+      "bytes": 41062,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/UY.webp",
+      "id": "mascot.country.UY",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/uy/5aa65f3a4264eb9bcb17d95a8ee6b5f02d67b4b872a2732117337a50684b795b/uy.webp",
+      "sha256": "5aa65f3a4264eb9bcb17d95a8ee6b5f02d67b4b872a2732117337a50684b795b",
+      "bytes": 43056,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/UZ.webp",
+      "id": "mascot.country.UZ",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/uz/a2d3c1bd7edd479446749e80f6d9bdd49fdd03b1fbc1013a8729c1758c19170d/uz.webp",
+      "sha256": "a2d3c1bd7edd479446749e80f6d9bdd49fdd03b1fbc1013a8729c1758c19170d",
+      "bytes": 59882,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/VN.webp",
+      "id": "mascot.country.VN",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/vn/151f2e839909865be3d4042bdbcdded5522c79e49c71f33f6356707a8d9cdf33/vn.webp",
+      "sha256": "151f2e839909865be3d4042bdbcdded5522c79e49c71f33f6356707a8d9cdf33",
+      "bytes": 43258,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/ZA.webp",
+      "id": "mascot.country.ZA",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/za/587ac0355ed2cd0434914bc8d86933d70a9816e83319b626afae8c0a4bedb8a1/za.webp",
+      "sha256": "587ac0355ed2cd0434914bc8d86933d70a9816e83319b626afae8c0a4bedb8a1",
+      "bytes": 39340,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/ZM.webp",
+      "id": "mascot.country.ZM",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/zm/81c8db1b122842f2ce369a29e5e4311e343a8a7483c9706cdbf3b7932192ebaa/zm.webp",
+      "sha256": "81c8db1b122842f2ce369a29e5e4311e343a8a7483c9706cdbf3b7932192ebaa",
+      "bytes": 41568,
+      "mime": "image/webp"
+    },
+    {
+      "sourcePath": "public/images/mascot/countries/ZW.webp",
+      "id": "mascot.country.ZW",
+      "url": "https://assets.retailerboost.com/v1/mascots/countries/zw/2e78f08f7c5ce7d01bf8de08e1ad9d9db9981464dcd843c5c23091c6426f8941/zw.webp",
+      "sha256": "2e78f08f7c5ce7d01bf8de08e1ad9d9db9981464dcd843c5c23091c6426f8941",
+      "bytes": 52842,
+      "mime": "image/webp"
+    }
+  ]
+}

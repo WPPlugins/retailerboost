@@ -3,7 +3,7 @@
  * Plugin Name: RetailerBoost
  * Plugin URI: https://www.retailerboost.com/platforms/woocommerce
  * Description: Connect your WooCommerce store to RetailerBoost. We fund and manage Google Shopping ads; you pay commission on attributed sales.
- * Version: 1.0.1
+ * Version: 1.3.7
  * Author: RetailerBoost
  * Author URI: https://www.retailerboost.com
  * License: GPL-2.0-or-later
@@ -11,8 +11,9 @@
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * WC requires at least: 8.3
- * WC tested up to: 11.2
+ * WC tested up to: 11.3
  * Text Domain: retailerboost
+ * Domain Path: /languages
  */
 defined('ABSPATH') || exit;
 require_once __DIR__ . '/includes/class-retailerboost-connection.php';
@@ -20,7 +21,7 @@ require_once __DIR__ . '/includes/class-retailerboost-orders.php';
 require_once __DIR__ . '/includes/class-retailerboost-portal.php';
 
 final class RetailerBoost_Tracking {
-    const VERSION = '1.0.1';
+    const VERSION = '1.3.7';
     const OPTION = 'retailerboost_tracking';
     private static $internal_save = false;
     public static function save(array $settings): void {
@@ -30,6 +31,9 @@ final class RetailerBoost_Tracking {
     }
 
     public static function init(): void {
+        add_action('init', static function (): void {
+            load_plugin_textdomain('retailerboost', false, dirname(plugin_basename(__FILE__)) . '/languages');
+        });
         add_action('before_woocommerce_init', static function (): void {
             if (class_exists('Automattic\\WooCommerce\\Utilities\\FeaturesUtil')) {
                 \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
@@ -41,8 +45,10 @@ final class RetailerBoost_Tracking {
         add_action('admin_enqueue_scripts', static function ($hook): void {
             if ($hook !== 'woocommerce_page_retailerboost') return;
             wp_enqueue_script('retailerboost-admin', plugins_url('admin.js', __FILE__), array(), self::VERSION, true);
-            wp_localize_script('retailerboost-admin', 'retailerBoostAdmin', array('url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('retailerboost_poll'), 'portalNonce' => wp_create_nonce('retailerboost_portal'), 'canManagePayments' => current_user_can('manage_options'), 'logoUrl' => plugins_url('assets/retailerboost-logo.png', __FILE__)));
-            wp_enqueue_script('retailerboost-dashboard', plugins_url('dashboard.js', __FILE__), array('retailerboost-admin'), self::VERSION, true);
+            wp_localize_script('retailerboost-admin', 'retailerBoostAdmin', array('url' => admin_url('admin-ajax.php'), 'nonce' => wp_create_nonce('retailerboost_poll'), 'portalNonce' => wp_create_nonce('retailerboost_portal'), 'canManagePayments' => current_user_can('manage_options'), 'consentApiAvailable' => function_exists('wp_has_consent'), 'consentMode' => self::options()['consent_mode'] ?? 'api', 'nativeLocalization' => self::onboarding_localization(), 'initialView' => self::setup_complete() ? 'overview' : 'setup', 'onboardingAssetBase' => plugins_url('assets/onboarding/', __FILE__), 'flagAssetBase' => plugins_url('assets/flags/', __FILE__), 'countryAssetBase' => plugins_url('assets/countries/', __FILE__), 'logoUrl' => plugins_url('assets/retailerboost-logo.png', __FILE__)));
+            wp_enqueue_script('retailerboost-onboarding', plugins_url('onboarding.js', __FILE__), array('retailerboost-admin'), self::VERSION, true);
+            wp_enqueue_style('retailerboost-onboarding', plugins_url('onboarding.css', __FILE__), array(), self::VERSION);
+            wp_enqueue_script('retailerboost-dashboard', plugins_url('dashboard.js', __FILE__), array('retailerboost-admin', 'retailerboost-onboarding'), self::VERSION, true);
             wp_enqueue_style('retailerboost-dashboard', plugins_url('admin.css', __FILE__), array(), self::VERSION);
         });
         RetailerBoost_Connection::init();
@@ -71,6 +77,24 @@ final class RetailerBoost_Tracking {
     public static function connected(): bool {
         $settings = self::options();
         return empty($settings['connection_disabled']) && !empty($settings['source_id']) && !empty($settings['secret']) && !empty($settings['connected_installation']) && ($settings['connected_site_url'] ?? '') === home_url('/');
+    }
+    private static function onboarding_localization(): ?array {
+        $locale = strtolower(str_replace('_', '-', get_user_locale()));
+        if (!preg_match('/^[a-z]{2,3}(?:-[a-z]{2})?$/D', $locale)) return null;
+        foreach (array_unique(array($locale, explode('-', $locale)[0])) as $candidate) {
+            $file = __DIR__ . '/languages/native-onboarding-' . $candidate . '.json';
+            if (!is_readable($file)) continue;
+            $catalog = json_decode((string) file_get_contents($file), true);
+            if (is_array($catalog) && isset($catalog['locale'], $catalog['messages'])) return $catalog;
+        }
+        return null;
+    }
+    private static function setup_complete(): bool {
+        $checks = self::options()['checks'] ?? array();
+        foreach (array('expectations', 'google', 'merchantCenter', 'country', 'campaign', 'commission', 'payments', 'tracking', 'orders') as $key) {
+            if (empty($checks[$key])) return false;
+        }
+        return true;
     }
     public static function source(): string {
         $settings = self::options();
@@ -102,15 +126,9 @@ final class RetailerBoost_Tracking {
                 <?php if (!empty($settings['secret'])) self::action_form('retailerboost_disconnect', __('Retry disconnect', 'retailerboost')); ?>
                 <?php if (!empty($settings['installation_id'])) self::action_form('retailerboost_check', __('Check connection', 'retailerboost')); ?>
             <?php else : ?>
-                <h2><?php esc_html_e('Store connected', 'retailerboost'); ?></h2>
-                <p><?php esc_html_e('Your account connection is verified. Tracking and live ads have separate checks below.', 'retailerboost'); ?></p>
-                <?php if (!empty($settings['setup_url'])) : ?><p><a class="button button-primary" href="<?php echo esc_url($settings['setup_url']); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Continue setup in RetailerBoost', 'retailerboost'); ?></a></p><?php endif; ?>
-                <?php self::action_form('retailerboost_check', __('Refresh connection status', 'retailerboost')); ?>
-                <?php if (!empty($settings['checks']) && is_array($settings['checks'])) : ?>
-                    <ul><?php foreach (array('tracking' => __('Storefront events received', 'retailerboost'), 'orders' => __('Paid-order tracking verified', 'retailerboost'), 'google' => __('Google connected', 'retailerboost'), 'commission' => __('Commission confirmed', 'retailerboost')) as $key => $label) : ?>
-                        <li><?php echo esc_html($label . ': ' . (!empty($settings['checks'][$key]) ? __('Complete', 'retailerboost') : __('Not yet verified', 'retailerboost'))); ?></li>
-                    <?php endforeach; ?></ul>
-                <?php endif; ?>
+                <details id="retailerboost-connection-settings">
+                <summary><?php esc_html_e('Tracking, consent and connection settings', 'retailerboost'); ?></summary>
+                <?php if (current_user_can('manage_options')) : ?>
                 <form action="options.php" method="post">
                     <?php settings_fields(self::OPTION); ?>
                     <h2><?php esc_html_e('Tracking and consent', 'retailerboost'); ?></h2>
@@ -124,9 +142,14 @@ final class RetailerBoost_Tracking {
                     <p><?php esc_html_e('The default sends nothing until the WordPress Consent API grants both permissions. Connect your consent manager to that API. Select the second option only after checking the requirements that apply to your store.', 'retailerboost'); ?></p>
                     <?php submit_button(__('Save tracking settings', 'retailerboost')); ?>
                 </form>
+                <?php self::action_form('retailerboost_check', __('Refresh connection status', 'retailerboost')); ?>
+                <?php else : ?>
+                <p><?php esc_html_e('A WordPress administrator can change tracking, consent and connection settings.', 'retailerboost'); ?></p>
+                <?php endif; ?>
                 <h2><?php esc_html_e('Order delivery', 'retailerboost'); ?></h2>
                 <p><?php echo esc_html(RetailerBoost_Orders::summary()); ?></p>
                 <?php self::action_form('retailerboost_disconnect', __('Disconnect store and disable tracking', 'retailerboost')); ?>
+                </details>
             <?php endif; ?>
             <p><?php esc_html_e('The plugin sends consented visitor identifiers, page paths and advertising attribution parameters. Paid-order updates include order ID, number, amount, currency, payment time and refund totals. Customer names, email addresses, billing addresses and payment details are not sent.', 'retailerboost'); ?></p>
             <p><a href="https://www.retailerboost.com/privacy"><?php esc_html_e('Privacy policy', 'retailerboost'); ?></a> | <a href="https://www.retailerboost.com/terms"><?php esc_html_e('Service terms', 'retailerboost'); ?></a> | <a href="mailto:support@retailerboost.com"><?php esc_html_e('Contact support', 'retailerboost'); ?></a></p>
@@ -134,6 +157,7 @@ final class RetailerBoost_Tracking {
         <?php
     }
     private static function action_form(string $action, string $label): void {
+        if (!current_user_can('manage_options')) return;
         ?><form action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post" <?php if ($action === 'retailerboost_connect') echo 'target="_blank" rel="noopener noreferrer"'; ?> style="display:inline-block;margin:0 8px 12px 0">
             <input type="hidden" name="action" value="<?php echo esc_attr($action); ?>" />
             <?php wp_nonce_field($action); submit_button($label, 'secondary', 'submit', false); ?>

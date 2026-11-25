@@ -1,0 +1,216 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: RetailerBoost 1.3.3\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: retailerboost.php:132
+msgid "A WordPress administrator can change tracking, consent and connection settings."
+msgstr "Змінити налаштування відстеження, згоди й підключення може адміністратор WordPress."
+
+#: includes/class-retailerboost-orders.php:176
+msgid "An order update is pending. Check your connection and WooCommerce Scheduled Actions for delivery retries."
+msgstr "Оновлення замовлення ще не надіслано. Перевірте підключення та повторні спроби в запланованих діях WooCommerce."
+
+#: includes/class-retailerboost-connection.php:108
+msgid "Approve the connection in RetailerBoost, then try again. If it expired, click Connect again."
+msgstr "Підтвердьте підключення в RetailerBoost, а потім спробуйте ще раз. Якщо строк дії запиту минув, підключіть магазин повторно."
+
+#: includes/class-retailerboost-portal.php:14
+msgid "Card setup could not be started. Please refresh and try again."
+msgstr "Не вдалося відкрити форму додавання картки. Оновіть сторінку та спробуйте ще раз."
+
+#: retailerboost.php:112
+msgid "Check connection"
+msgstr "Перевірити підключення"
+
+#: retailerboost.php:110
+msgid "Connect RetailerBoost"
+msgstr "Підключити RetailerBoost"
+
+#: retailerboost.php:109
+msgid "Connect this WordPress store, then sign in or create your RetailerBoost account. You will approve the connection in RetailerBoost. No code or tracking ID is required."
+msgstr "Підключіть цей магазин WordPress, а потім увійдіть або створіть обліковий запис RetailerBoost. Підтвердьте підключення в RetailerBoost. Код та ідентифікатор відстеження не потрібні."
+
+#: retailerboost.php:108
+msgid "Connect your store"
+msgstr "Підключіть свій магазин"
+
+#: retailerboost.php:122
+msgid "Consent configuration"
+msgstr "Режим згоди"
+
+#: retailerboost.php:140
+msgid "Contact support"
+msgstr "Звернутися до служби підтримки"
+
+#: retailerboost.php:136
+msgid "Disconnect store and disable tracking"
+msgstr "Відключити магазин і вимкнути відстеження"
+
+#: retailerboost.php:121
+msgid "Enable storefront attribution and paid-order tracking"
+msgstr "Увімкнути атрибуцію на вітрині й відстеження оплачених замовлень"
+
+#: includes/class-retailerboost-orders.php:22
+msgid "Every minute (RetailerBoost order recovery)"
+msgstr "Щохвилини (повторне надсилання замовлень до RetailerBoost)"
+
+#: includes/class-retailerboost-connection.php:53
+msgid "Invalid connection response. Please try again."
+msgstr "Отримано некоректну відповідь під час підключення. Спробуйте ще раз."
+
+#: includes/class-retailerboost-portal.php:65
+msgid "Invalid date."
+msgstr "Некоректна дата."
+
+#: includes/class-retailerboost-portal.php:17
+msgid "Invalid payment setup response."
+msgstr "Отримано некоректну відповідь під час додавання картки."
+
+#: includes/class-retailerboost-portal.php:33
+msgid "Invalid request."
+msgstr "Некоректний запит."
+
+#: includes/class-retailerboost-portal.php:53
+msgid "Invalid response. Please refresh."
+msgstr "Отримано некоректну відповідь. Оновіть сторінку."
+
+#: includes/class-retailerboost-portal.php:61
+msgid "Invalid view."
+msgstr "Цей розділ недоступний."
+
+#: retailerboost.php:125
+msgid "My store does not require prior consent for this tracking"
+msgstr "У моєму магазині для цього відстеження не потрібна попередня згода"
+
+#: includes/class-retailerboost-orders.php:175
+msgid "No eligible paid-order delivery has been attempted. Orders need visitor consent captured during checkout."
+msgstr "Поки не було спроб надіслати дані про оплачені замовлення, які відповідають умовам. Для надсилання потрібна згода покупця, отримана під час оформлення замовлення."
+
+#: includes/class-retailerboost-connection.php:20
+msgid "No pending connection."
+msgstr "Немає підключення, яке очікує підтвердження."
+
+#: includes/class-retailerboost-portal.php:35
+msgid "Only a store administrator can change RetailerBoost settings."
+msgstr "Змінити налаштування RetailerBoost може лише адміністратор магазину."
+
+#: includes/class-retailerboost-portal.php:11
+msgid "Only a store administrator can change payment details."
+msgstr "Змінити платіжні дані може лише адміністратор магазину."
+
+#: retailerboost.php:134
+msgid "Order delivery"
+msgstr "Передавання даних про замовлення"
+
+#: retailerboost.php:140
+msgid "Privacy policy"
+msgstr "Політика конфіденційності"
+
+#: retailerboost.php:130
+msgid "Refresh connection status"
+msgstr "Оновити статус підключення"
+
+#: retailerboost.php:120
+msgid "Remove any older RetailerBoost snippets before enabling this plugin. Clear your page and CDN caches after changing these settings."
+msgstr "Перед увімкненням цього плагіна видаліть старі фрагменти коду RetailerBoost. Після зміни налаштувань очистьте кеш сторінок і CDN."
+
+#: includes/class-retailerboost-portal.php:31
+msgid "Request is too large."
+msgstr "Запит завеликий."
+
+#: includes/class-retailerboost-portal.php:37 includes/class-retailerboost-portal.php:73
+msgid "RetailerBoost could not be reached. Please refresh."
+msgstr "Не вдалося зв’язатися з RetailerBoost. Оновіть сторінку."
+
+#: retailerboost.php:111
+msgid "Retry disconnect"
+msgstr "Повторити відключення"
+
+#: retailerboost.php:128
+msgid "Save tracking settings"
+msgstr "Зберегти налаштування відстеження"
+
+#: retailerboost.php:140
+msgid "Service terms"
+msgstr "Умови надання послуг"
+
+#: includes/class-retailerboost-connection.php:65
+msgid "Store address changed. Connect this store again."
+msgstr "Адреса магазину змінилася. Підключіть цей магазин повторно."
+
+#: includes/class-retailerboost-connection.php:66
+msgid "Store is not connected."
+msgstr "Магазин ще не підключено."
+
+#: retailerboost.php:127
+msgid "The default sends nothing until the WordPress Consent API grants both permissions. Connect your consent manager to that API. Select the second option only after checking the requirements that apply to your store."
+msgstr "За замовчуванням плагін надсилає дані лише після отримання обох дозволів через WordPress Consent API. Підключіть свою систему керування згодою до цього API. Вибирайте другий варіант лише після перевірки вимог, що діють для вашого магазину."
+
+#: includes/class-retailerboost-orders.php:176
+msgid "The last order update was accepted by RetailerBoost."
+msgstr "RetailerBoost прийняв останнє оновлення даних про замовлення."
+
+#: retailerboost.php:139
+msgid "The plugin sends consented visitor identifiers, page paths and advertising attribution parameters. Paid-order updates include order ID, number, amount, currency, payment time and refund totals. Customer names, email addresses, billing addresses and payment details are not sent."
+msgstr "Плагін надсилає ідентифікатори відвідувачів, які надали згоду, шляхи сторінок і параметри рекламної атрибуції. Для оплачених замовлень він надсилає ідентифікатор, номер, суму, валюту, час оплати й загальну суму повернень. Плагін не надсилає імена та електронні адреси покупців, платіжні адреси чи реквізити."
+
+#: includes/class-retailerboost-portal.php:80
+msgid "This connection is no longer active. Reload this page and reconnect your store."
+msgstr "Підключення більше не діє. Оновіть сторінку й підключіть магазин знову."
+
+#: includes/class-retailerboost-portal.php:43
+msgid "This download is unavailable. Open the report in RetailerBoost for help."
+msgstr "Файл недоступний для завантаження. Відкрийте звіт у RetailerBoost, щоб отримати допомогу."
+
+#: includes/class-retailerboost-portal.php:83
+msgid "This information is temporarily unavailable. Check your store connection and refresh."
+msgstr "Дані тимчасово недоступні. Перевірте підключення магазину й оновіть сторінку."
+
+#: retailerboost.php:119
+msgid "Tracking and consent"
+msgstr "Відстеження та згода"
+
+#: includes/class-retailerboost-connection.php:120
+msgid "Tracking is disabled locally. The remote disconnect failed; try Disconnect again to revoke the connection."
+msgstr "Відстеження в магазині вимкнено. Не вдалося завершити відключення в RetailerBoost. Повторіть відключення, щоб відкликати доступ."
+
+#: retailerboost.php:115
+msgid "Tracking, consent and connection settings"
+msgstr "Налаштування відстеження, згоди й підключення"
+
+#: includes/class-retailerboost-portal.php:54
+msgid "Unable to complete this action."
+msgstr "Не вдалося виконати дію."
+
+#: includes/class-retailerboost-connection.php:51
+msgid "Unable to start the connection. Check public HTTPS and WordPress REST API access, then try again."
+msgstr "Не вдалося почати підключення. Перевірте, чи доступні магазин через HTTPS та його WordPress REST API, і спробуйте ще раз."
+
+#: retailerboost.php:124
+msgid "Wait for marketing and statistics consent through the WordPress Consent API"
+msgstr "Чекати на згоду на маркетинг і статистику через WordPress Consent API"
+
+#: retailerboost.php:101
+msgid "We fund and manage Google Shopping ads for your products. No retainer, monthly fee or setup fee. You pay an agreed commission on orders tracked to our ads."
+msgstr "Ми фінансуємо й ведемо рекламу ваших товарів у Google Shopping. Плати за налаштування та щомісячної плати немає. Ви сплачуєте узгоджену комісію за замовлення, які ми зараховуємо цій рекламі."
+
+#: includes/class-retailerboost-connection.php:39
+msgid "WooCommerce and a public HTTPS store are required."
+msgstr "Потрібні WooCommerce і загальнодоступний магазин із підтримкою HTTPS."
+
+#: includes/class-retailerboost-connection.php:27
+msgid "You do not have permission to manage this connection."
+msgstr "У вас немає дозволу керувати цим підключенням."
+
+#: includes/class-retailerboost-portal.php:27 includes/class-retailerboost-portal.php:58
+msgid "You do not have permission to view this store."
+msgstr "У вас немає доступу до цього магазину."
+
+#: retailerboost.php:106
+msgid "Your existing tracking ID has been retained. Connect this store to upgrade the tracking pilot to the full plugin. Approve the account that already owns your store to keep its history. Until connected, the plugin keeps the previous thank-you-page conversion method and does not start a second order queue."
+msgstr "Ваш ідентифікатор відстеження збережено. Підключіть магазин, щоб перейти з тестового відстеження на повну версію плагіна. Підтвердьте підключення в обліковому записі, до якого вже належить магазин, щоб зберегти його історію. До підключення плагін продовжить відстежувати конверсії зі сторінки подяки й не створюватиме другої черги замовлень."
