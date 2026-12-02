@@ -3,7 +3,7 @@
  * Plugin Name: RetailerBoost
  * Plugin URI: https://www.retailerboost.com/platforms/woocommerce
  * Description: Connect your WooCommerce store to RetailerBoost. We fund and manage Google Shopping ads; you pay commission on attributed sales.
- * Version: 1.3.7
+ * Version: 1.6.1
  * Author: RetailerBoost
  * Author URI: https://www.retailerboost.com
  * License: GPL-2.0-or-later
@@ -21,7 +21,7 @@ require_once __DIR__ . '/includes/class-retailerboost-orders.php';
 require_once __DIR__ . '/includes/class-retailerboost-portal.php';
 
 final class RetailerBoost_Tracking {
-    const VERSION = '1.3.7';
+    const VERSION = '1.6.1';
     const OPTION = 'retailerboost_tracking';
     private static $internal_save = false;
     public static function save(array $settings): void {

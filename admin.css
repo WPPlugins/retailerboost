@@ -93,3 +93,24 @@
 #retailerboost-country-dialog .rb-button:focus-visible,#retailerboost-country-dialog input:focus-visible{outline:2px solid var(--rb-blue);outline-offset:3px}
 @media(max-width:600px){#retailerboost-country-dialog .rb-modal-body{flex-direction:column-reverse}#retailerboost-country-dialog .rb-country-boo{flex-basis:auto;align-self:center}#retailerboost-country-dialog .rb-country-boo img{width:112px;height:112px}}
 @media(prefers-reduced-motion:no-preference){.rb-flag-tip{transition:opacity .12s}}
+#retailerboost-dashboard .rb-field.rb-inline{flex-direction:row;align-items:flex-start;gap:10px;margin:10px 0}#retailerboost-dashboard .rb-block{display:block}#retailerboost-dashboard .rb-setup-card fieldset{border:0;margin:14px 0;padding:0}#retailerboost-dashboard .rb-setup-card legend{color:var(--rb-text);font-weight:600}#retailerboost-dashboard .rb-notice ul{margin:8px 0 0;padding-left:18px;color:var(--rb-body)}
+#retailerboost-dashboard .rb-discovery-card{margin:0 0 20px;border:1px solid rgba(36,124,255,.45);border-radius:10px;background:var(--rb-panel);padding:18px 20px}
+#retailerboost-dashboard .rb-discovery-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+#retailerboost-dashboard .rb-discovery-head h3{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--rb-text)}
+#retailerboost-dashboard .rb-discovery-head p{margin:0;font-size:13px;color:var(--rb-muted)}
+#retailerboost-dashboard .rb-discovery-dismiss{border:0;background:transparent;color:var(--rb-muted);cursor:pointer;font-size:13px;padding:4px 8px;border-radius:6px;white-space:nowrap}
+#retailerboost-dashboard .rb-discovery-dismiss:hover{color:var(--rb-text);background:rgba(255,255,255,.06)}
+#retailerboost-dashboard .rb-discovery-dismiss:focus-visible{outline:2px solid var(--rb-blue);outline-offset:2px}
+#retailerboost-dashboard .rb-discovery-pills{display:flex;flex-wrap:wrap;gap:8px}
+#retailerboost-dashboard .rb-discovery-pill{border:1px solid var(--rb-line);background:var(--rb-bg);color:var(--rb-body);border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;transition:border-color .12s,background-color .12s,color .12s}
+#retailerboost-dashboard .rb-discovery-pill:hover:not(:disabled){border-color:var(--rb-blue);color:var(--rb-text);background:rgba(36,124,255,.14)}
+#retailerboost-dashboard .rb-discovery-pill[aria-pressed=true]{border-color:var(--rb-blue);background:var(--rb-blue);color:#fff}
+#retailerboost-dashboard .rb-discovery-pill:focus-visible{outline:2px solid var(--rb-blue);outline-offset:2px}
+#retailerboost-dashboard .rb-discovery-pill:disabled{opacity:.55;cursor:default}
+#retailerboost-dashboard .rb-discovery-sub{margin-top:12px;padding-top:12px;border-top:1px solid var(--rb-line)}
+#retailerboost-dashboard .rb-discovery-sub p{margin:0 0 8px;font-size:13px;color:var(--rb-muted)}
+#retailerboost-dashboard .rb-discovery-error{margin:10px 0 0;font-size:13px;color:#fca5a5}
+
+#retailerboost-dashboard .rb-metric.rb-link{display:block;text-decoration:none}
+#retailerboost-dashboard .rb-metric.rb-link span{text-decoration:underline;text-underline-offset:3px}
+#retailerboost-dashboard .rb-metric.rb-link:hover{border-color:var(--rb-blue)}

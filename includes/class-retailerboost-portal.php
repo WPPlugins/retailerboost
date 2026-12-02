@@ -6,6 +6,39 @@ final class RetailerBoost_Portal {
         add_action('wp_ajax_retailerboost_portal', array(__CLASS__, 'read'));
         add_action('wp_ajax_retailerboost_action', array(__CLASS__, 'action'));
         add_action('wp_ajax_retailerboost_onboarding', array(__CLASS__, 'onboarding'));
+        add_action('wp_ajax_retailerboost_discovery_get', array(__CLASS__, 'discovery_get'));
+        add_action('wp_ajax_retailerboost_discovery_save', array(__CLASS__, 'discovery_save'));
+    }
+    public static function discovery_get(): void {
+        if (!current_user_can('manage_woocommerce')) wp_send_json_error(array('message' => __('You do not have permission to view this store.', 'retailerboost')), 403);
+        check_ajax_referer('retailerboost_portal', 'nonce');
+        $response = RetailerBoost_Connection::request('GET', 'discovery-source');
+        if (is_wp_error($response)) wp_send_json_error(array('message' => __('Discovery status is unavailable.', 'retailerboost')), 503);
+        $status = wp_remote_retrieve_response_code($response);
+        $body = json_decode(wp_remote_retrieve_body($response), true);
+        if ($status !== 200 || !is_array($body)) wp_send_json_error(array('message' => __('Discovery status is unavailable.', 'retailerboost')), $status ?: 503);
+        wp_send_json_success(array('ok' => true, 'recorded' => !empty($body['recorded'])));
+    }
+    public static function discovery_save(): void {
+        if (!current_user_can('manage_woocommerce')) wp_send_json_error(array('message' => __('You do not have permission to view this store.', 'retailerboost')), 403);
+        check_ajax_referer('retailerboost_portal', 'nonce');
+        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Bounded JSON is decoded and strictly allowlisted below.
+        $raw = isset($_POST['payload']) && is_string($_POST['payload']) ? wp_unslash($_POST['payload']) : '';
+        if (strlen($raw) > 2048) wp_send_json_error(array('message' => __('Request is too large.', 'retailerboost')), 400);
+        $decoded = json_decode($raw, true);
+        if (!is_array($decoded) || ($decoded['version'] ?? null) !== 'store-discovery-v1') wp_send_json_error(array('message' => __('Invalid request.', 'retailerboost')), 400);
+        $source = array_key_exists('source', $decoded) ? $decoded['source'] : false;
+        $assistant = array_key_exists('assistant', $decoded) ? $decoded['assistant'] : false;
+        if (($source !== null && !is_string($source)) || ($assistant !== null && !is_string($assistant))) wp_send_json_error(array('message' => __('Invalid request.', 'retailerboost')), 400);
+        $payload = array('version' => 'store-discovery-v1', 'source' => $source, 'assistant' => $assistant);
+        $response = RetailerBoost_Connection::request('POST', 'discovery-source', $payload);
+        if (is_wp_error($response)) wp_send_json_error(array('message' => __('RetailerBoost could not be reached. Please try again.', 'retailerboost')), 503);
+        $status = wp_remote_retrieve_response_code($response);
+        $body = json_decode(wp_remote_retrieve_body($response), true);
+        if ($status < 200 || $status >= 300 || !is_array($body)) {
+            wp_send_json_error(array('message' => is_array($body) && isset($body['error']) && is_string($body['error']) ? $body['error'] : __('Unable to save response.', 'retailerboost')), $status ?: 503);
+        }
+        wp_send_json_success($body);
     }
     public static function payment_setup(): void {
         if (!current_user_can('manage_options')) wp_send_json_error(array('message' => __('Only a store administrator can change payment details.', 'retailerboost')), 403);
@@ -31,7 +64,7 @@ final class RetailerBoost_Portal {
         if (strlen($raw) > 20000) wp_send_json_error(array('message' => __('Request is too large.', 'retailerboost')), 400);
         $payload = json_decode($raw, true);
         if (!is_array($payload) || !isset($payload['action']) || !is_string($payload['action'])) wp_send_json_error(array('message' => __('Invalid request.', 'retailerboost')), 400);
-        $read_actions = array('products.items', 'products.changes', 'products.history', 'products.download');
+        $read_actions = array('products.items', 'products.changes', 'products.results', 'products.history', 'products.download');
         if (($endpoint !== 'actions' || !in_array($payload['action'], $read_actions, true)) && !current_user_can('manage_options')) wp_send_json_error(array('message' => __('Only a store administrator can change RetailerBoost settings.', 'retailerboost')), 403);
         $response = RetailerBoost_Connection::request('POST', $endpoint, $payload);
         if (is_wp_error($response)) wp_send_json_error(array('message' => __('RetailerBoost could not be reached. Please refresh.', 'retailerboost')), 503);
@@ -58,8 +91,12 @@ final class RetailerBoost_Portal {
         if (!current_user_can('manage_woocommerce')) wp_send_json_error(array('message' => __('You do not have permission to view this store.', 'retailerboost')), 403);
         check_ajax_referer('retailerboost_portal', 'nonce');
         $view = isset($_POST['view']) && is_string($_POST['view']) ? sanitize_key(wp_unslash($_POST['view'])) : 'overview';
-        if (!in_array($view, array('overview', 'orders', 'insights', 'opportunities', 'products', 'countries', 'billing', 'setup', 'merchant-center', 'referrals', 'journey', 'funding'), true)) wp_send_json_error(array('message' => __('Invalid view.', 'retailerboost')), 400);
+        if (!in_array($view, array('overview', 'orders', 'insights', 'opportunities', 'products', 'results', 'countries', 'billing', 'setup', 'merchant-center', 'referrals', 'journey', 'funding'), true)) wp_send_json_error(array('message' => __('Invalid view.', 'retailerboost')), 400);
         $query = array('view' => $view);
+        if (in_array($view, array('orders', 'journey'), true) && isset($_POST['attribution']) && $_POST['attribution'] === 'assisted') {
+            $query['attribution'] = 'assisted';
+            if ($view === 'orders' && isset($_POST['limit']) && $_POST['limit'] === '1') $query['limit'] = '1';
+        }
         foreach (array('from','to') as $key) {
             $value = isset($_POST[$key]) && is_string($_POST[$key]) ? sanitize_text_field(wp_unslash($_POST[$key])) : '';
             if ($value !== '' && !preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value)) wp_send_json_error(array('message' => __('Invalid date.', 'retailerboost')), 400);

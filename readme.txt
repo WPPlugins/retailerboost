@@ -4,7 +4,7 @@ Tags: woocommerce, google shopping, conversion tracking, analytics
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.7
+Stable tag: 1.6.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,6 +113,27 @@ The complete, editable source is included in this plugin. dashboard.js, admin.js
 Country flags in assets/flags/ are unmodified square artwork from flag-icons 7.5.0 (https://github.com/lipis/flag-icons), used under the MIT License included beside them.
 
 == Changelog ==
+
+= 1.6.1 =
+
+* Open attributed and assisted orders directly from the Overview counts, using the same dates.
+* Expand an assisted order to view its journey and see why it carries no charge.
+
+= 1.6.0 =
+
+* View assisted orders in Overview and Orders. You pay no commission on orders placed more than 24 hours after the most recent RetailerBoost ad click.
+
+= 1.5.0 =
+
+* Add Settings to the Products tab: how product details are added, and which details are added or asked for, including GTIN and MPN.
+* Switching a detail back on while product optimization is on is agreed to in place, without turning it off.
+* Every settings change shows what will happen before it is saved.
+
+= 1.4.0 =
+
+* Add a Results tab once product details RetailerBoost added are live on Google: what was added, Google's status for those products, and their impressions, clicks and orders before and since.
+* Show the product report on Opportunities for stores that have not turned on product optimization, and say how many products the suggestions cover when they are a sample.
+* Remove the question about checking the product feed: the check now runs once setup is complete.
 
 = 1.3.7 =
 

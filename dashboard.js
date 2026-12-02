@@ -9,7 +9,7 @@
   root.dir = direction;
   var viewLabels = {
     overview: t("Overview"), orders: t("Orders"), insights: t("Insights"), opportunities: t("Opportunities"),
-    products: t("Products"), countries: t("Countries"), billing: t("Billing"), funding: t("Funding"),
+    products: t("Products"), results: t("Results"), countries: t("Countries"), billing: t("Billing"), funding: t("Funding"),
     "merchant-center": "Merchant Center", referrals: t("Referrals"), setup: t("Setup"), help: t("Help"),
   };
   var orderStatuses = {
@@ -33,6 +33,7 @@
     "insights",
     "opportunities",
     "products",
+    "results",
     "countries",
     "billing",
     "funding",
@@ -41,7 +42,9 @@
     "setup",
     "help",
   ];
-  var initialView = win.location.hash.replace(/^#rb-/, "");
+  var initialLocation = win.location.hash.replace(/^#rb-/, "").split("?");
+  var initialView = initialLocation[0];
+  var initialOrderFilters = new URLSearchParams(initialView === "orders" ? initialLocation[1] : "");
   var view =
       views.indexOf(initialView) !== -1
         ? initialView
@@ -134,6 +137,16 @@
   var navigation = node("div", undefined, "rb-tabs");
   navigation.setAttribute("role", "tablist");
   navigation.setAttribute("aria-label", "RetailerBoost");
+  function openView(name) {
+    if (name !== view) {
+      countryPanel = "overview";
+      countryFocus = null;
+    }
+    view = name;
+    page = 1;
+    if (name !== "orders") win.history.replaceState(null, "", "#rb-" + name);
+    load();
+  }
   views.forEach(function (name) {
     var button = node(
       "button",
@@ -144,16 +157,11 @@
     button.setAttribute("role", "tab");
     button.dataset.view = name;
     button.id = "rb-tab-" + name;
+    // Results exists only once something we added is live at Google (revealResults below).
+    if (name === "results") button.hidden = view !== "results";
     button.setAttribute("aria-controls", "rb-view");
     button.addEventListener("click", function () {
-      if (name !== view) {
-        countryPanel = "overview";
-        countryFocus = null;
-      }
-      view = name;
-      page = 1;
-      win.history.replaceState(null, "", "#rb-" + name);
-      load();
+      openView(name);
     });
     navigation.append(button);
   });
@@ -177,6 +185,167 @@
     buttons[next].click();
   });
   root.append(navigation);
+  var discoverySlot = node("div");
+  discoverySlot.id = "rb-discovery-slot";
+  root.append(discoverySlot);
+  function initDiscoverySurvey() {
+    var dismissed = false;
+    try {
+      dismissed = win.sessionStorage.getItem("rb-discovery-dismissed") === "1";
+    } catch (error) {}
+    if (dismissed) return;
+    win
+      .fetch(config.url, {
+        method: "POST",
+        credentials: "same-origin",
+        body: new URLSearchParams({
+          action: "retailerboost_discovery_get",
+          nonce: config.portalNonce,
+        }),
+      })
+      .then(function (response) {
+        return response.json();
+      })
+      .then(function (result) {
+        if (!result || !result.success || !result.data || result.data.recorded !== false)
+          return;
+        renderDiscoveryCard();
+      })
+      .catch(function () {});
+  }
+  function renderDiscoveryCard() {
+    var sources = [
+      { code: "wordpress_directory", label: t("WordPress.org directory") },
+      { code: "google_search", label: t("Google Search") },
+      { code: "ai_recommendation", label: t("An AI assistant") },
+      { code: "partner_agency", label: t("Partner or agency") },
+      { code: "word_of_mouth", label: t("Word of mouth") },
+      { code: "social_media", label: t("Social media") },
+      { code: "youtube", label: t("YouTube") },
+      { code: "blog_article", label: t("Blog or article") },
+      { code: "podcast", label: t("Podcast") },
+      { code: "affiliate_network", label: t("Affiliate network") },
+      { code: "existing_customer", label: t("Existing RetailerBoost customer") },
+      { code: "other", label: t("Other") },
+      { code: null, label: t("Not sure") },
+    ];
+    var assistants = [
+      { code: "chatgpt", label: "ChatGPT" },
+      { code: "claude", label: "Claude" },
+      { code: "perplexity", label: "Perplexity" },
+      { code: "gemini", label: "Gemini" },
+      { code: "copilot", label: "Copilot" },
+      { code: "grok", label: "Grok" },
+      { code: "meta_ai", label: "Meta AI" },
+      { code: "other_ai", label: t("Another AI assistant") },
+    ];
+    var card = node("section", undefined, "rb-discovery-card");
+    card.setAttribute("aria-label", t("How did you hear about RetailerBoost?"));
+    var head = node("div", undefined, "rb-discovery-head");
+    var headingWrap = node("div");
+    headingWrap.append(
+      node("h3", t("Quick question: how did you first hear about RetailerBoost?")),
+      node("p", t("One click helps us understand where merchants discover us.")),
+    );
+    var dismiss = node("button", t("Not now"), "rb-discovery-dismiss");
+    dismiss.type = "button";
+    dismiss.addEventListener("click", function () {
+      try {
+        win.sessionStorage.setItem("rb-discovery-dismissed", "1");
+      } catch (error) {}
+      discoverySlot.replaceChildren();
+    });
+    head.append(headingWrap, dismiss);
+    var pills = node("div", undefined, "rb-discovery-pills");
+    var aiWrap = node("div", undefined, "rb-discovery-sub");
+    aiWrap.hidden = true;
+    aiWrap.append(node("p", t("Which AI assistant recommended RetailerBoost?")));
+    var aiPills = node("div", undefined, "rb-discovery-pills");
+    aiWrap.append(aiPills);
+    var errorLine = node("p", "", "rb-discovery-error");
+    errorLine.hidden = true;
+    errorLine.setAttribute("role", "alert");
+    var busy = false;
+    function setBusy(state) {
+      busy = state;
+      card.querySelectorAll("button").forEach(function (button) {
+        button.disabled = state;
+      });
+    }
+    function submitAnswer(source, assistant) {
+      if (busy) return;
+      errorLine.hidden = true;
+      setBusy(true);
+      var payload = JSON.stringify({
+        version: "store-discovery-v1",
+        source: source,
+        assistant: assistant,
+      });
+      win
+        .fetch(config.url, {
+          method: "POST",
+          credentials: "same-origin",
+          body: new URLSearchParams({
+            action: "retailerboost_discovery_save",
+            nonce: config.portalNonce,
+            payload: payload,
+          }),
+        })
+        .then(function (response) {
+          return response.json();
+        })
+        .then(function (result) {
+          if (!result || !result.success) {
+            throw new Error(
+              (result && result.data && result.data.message) ||
+                t("Could not save your answer. Please try again."),
+            );
+          }
+          discoverySlot.replaceChildren();
+        })
+        .catch(function (error) {
+          setBusy(false);
+          errorLine.textContent =
+            (error && error.message) ||
+            t("Could not save your answer. Please try again.");
+          errorLine.hidden = false;
+        });
+    }
+    var aiButton = null;
+    sources.forEach(function (item) {
+      var button = node("button", item.label, "rb-discovery-pill");
+      button.type = "button";
+      if (item.code === "ai_recommendation") {
+        aiButton = button;
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", function () {
+          if (busy) return;
+          var opening = aiWrap.hidden;
+          aiWrap.hidden = !opening;
+          button.setAttribute("aria-pressed", String(opening));
+        });
+      } else {
+        button.addEventListener("click", function () {
+          if (aiButton) {
+            aiWrap.hidden = true;
+            aiButton.setAttribute("aria-pressed", "false");
+          }
+          submitAnswer(item.code, null);
+        });
+      }
+      pills.append(button);
+    });
+    assistants.forEach(function (item) {
+      var button = node("button", item.label, "rb-discovery-pill");
+      button.type = "button";
+      button.addEventListener("click", function () {
+        submitAnswer("ai_recommendation", item.code);
+      });
+      aiPills.append(button);
+    });
+    card.append(head, pills, aiWrap, errorLine);
+    discoverySlot.replaceChildren(card);
+  }
   var filters = node("div", undefined, "rb-filters");
   function dateInput(text, date) {
     var label = node("label", text);
@@ -193,6 +362,19 @@
   past.setUTCDate(past.getUTCDate() - 29);
   var from = dateInput(t("From"), past.toISOString().slice(0, 10)),
     to = dateInput(t("To"), today.toISOString().slice(0, 10));
+  var initialFrom = initialOrderFilters.get("from");
+  var initialTo = initialOrderFilters.get("to");
+  var hasOrderDates = /^\d{4}-\d{2}-\d{2}$/.test(initialFrom) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(initialTo) && initialFrom <= initialTo;
+  if (hasOrderDates) {
+    from.value = initialFrom;
+    to.value = initialTo;
+    if (!from.value || !to.value) {
+      from.value = past.toISOString().slice(0, 10);
+      to.value = today.toISOString().slice(0, 10);
+      hasOrderDates = false;
+    }
+  }
   var refresh = node("button", t("Refresh"), "rb-button");
   refresh.type = "button";
   refresh.addEventListener("click", load);
@@ -209,6 +391,7 @@
     option.value = entry[0];
     presets.append(option);
   });
+  if (hasOrderDates) presets.value = "0";
   presets.addEventListener("change", function () {
     var days = Number(presets.value);
     if (!days) return;
@@ -229,6 +412,23 @@
     });
   });
   filters.prepend(presets);
+  var orderTypeLabel = node("label", t("Order type"));
+  var orderType = node("select");
+  [
+    ["attributed", t("Attributed orders")],
+    ["assisted", t("Assisted orders")],
+  ].forEach(function (entry) {
+    var option = node("option", entry[1]);
+    option.value = entry[0];
+    orderType.append(option);
+  });
+  if (initialOrderFilters.get("attribution") === "assisted") orderType.value = "assisted";
+  orderType.addEventListener("change", function () {
+    page = 1;
+    load();
+  });
+  orderTypeLabel.append(orderType);
+  filters.append(orderTypeLabel);
   var searchLabel = node("label", t("Search orders"));
   var search = node("input");
   search.type = "search";
@@ -277,10 +477,54 @@
     wrapper.append(t);
     return wrapper;
   }
-  function metric(label, value) {
-    var card = node("div", undefined, "rb-metric");
+  function ordersHash(attribution) {
+    return "#rb-orders?" + new URLSearchParams({
+      attribution: attribution,
+      from: from.value,
+      to: to.value,
+    }).toString();
+  }
+  function metric(label, value, attribution) {
+    var card = node(attribution ? "a" : "div", undefined, attribution ? "rb-metric rb-link" : "rb-metric");
     card.append(node("span", label), node("strong", value));
+    if (attribution) {
+      card.href = ordersHash(attribution);
+      card.addEventListener("click", function (event) {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        win.clearTimeout(searchTimer);
+        search.value = "";
+        orderType.value = attribution;
+        openView("orders");
+        doc.getElementById("rb-tab-orders").focus();
+      });
+    }
     return card;
+  }
+  async function loadAssistedOrderCount(value, current) {
+    try {
+      var response = await win.fetch(config.url, {
+        method: "POST",
+        credentials: "same-origin",
+        body: new URLSearchParams({
+          action: "retailerboost_portal",
+          nonce: config.portalNonce,
+          view: "orders",
+          attribution: "assisted",
+          from: from.value,
+          to: to.value,
+          limit: "1",
+        }),
+      });
+      var result = await response.json();
+      if (current !== sequence) return;
+      value.textContent = result.success && result.data && result.data.attribution === "assisted" &&
+        Number.isSafeInteger(result.data.count) && result.data.count >= 0
+        ? t.count(result.data.count)
+        : t("Unavailable");
+    } catch (error) {
+      if (current === sequence) value.textContent = t("Unavailable");
+    }
   }
   function overview(data) {
     var pending =
@@ -309,6 +553,7 @@
     var totals = data.totals || {},
       currency = data.currency || "USD",
       cards = node("div", undefined, "rb-metrics");
+    var assistedCard = metric(t("Assisted orders"), t("Awaiting data"), "assisted");
     cards.append(
       metric(
         t("Sales from our ads"),
@@ -317,7 +562,9 @@
       metric(
         t("Orders from our ads"),
         pending ? t("Awaiting data") : t.count(totals.orders || 0),
+        "attributed",
       ),
+      assistedCard,
       metric(
         t("Commission"),
         pending ? t("Awaiting data") : money(totals.commission || 0, currency),
@@ -336,6 +583,7 @@
       ),
     );
     content.append(cards);
+    loadAssistedOrderCount(assistedCard.querySelector("strong"), sequence);
     content.append(
       node(
         "p",
@@ -566,7 +814,110 @@
     return button;
   }
   function orders(data) {
-    content.append(node("h3", t("Orders attributed to RetailerBoost")));
+    var assisted = orderType.value === "assisted";
+    content.append(
+      node("h3", assisted ? t("Assisted orders") : t("Orders attributed to RetailerBoost")),
+      node(
+        "p",
+        t("An assisted order is placed more than 24 hours after the customer's most recent click on a RetailerBoost ad. You pay no commission on assisted orders."),
+        "rb-muted",
+      ),
+    );
+    if (assisted) assistedOrders(data.orders);
+    else attributedOrders(data);
+    orderPagination(data);
+  }
+  function assistedOrders(orders) {
+    if (!orders.length) {
+      content.append(node("p", t("No assisted orders were found for these dates."), "rb-muted"));
+      return;
+    }
+    content.append(
+      table(
+        [t("Order"), t("Date"), t("RetailerBoost ad click"), t("Order value after refunds"), t("Commission")],
+        orders.map(function (order) {
+          return [
+            orderJourney(order, true),
+            dateOnly(order.date),
+            order.assistedClickAt ? dateOnly(order.assistedClickAt) : t("Not recorded"),
+            money(order.total, order.currency),
+            t("No charge"),
+          ];
+        }),
+      ),
+    );
+  }
+  function orderJourney(order, assisted) {
+    var detail = node("details");
+    var state = node("p");
+    state.setAttribute("role", "status");
+    state.hidden = true;
+    detail.append(node("summary", order.orderNumber || order.orderId), state);
+    detail.addEventListener("toggle", async function () {
+      if (!detail.open || detail.dataset.loaded || detail.dataset.loading) return;
+      detail.dataset.loading = "true";
+      state.hidden = false;
+      state.textContent = t("Loading order journey...");
+      try {
+        var body = new URLSearchParams({
+          action: "retailerboost_portal",
+          nonce: config.portalNonce,
+          view: "journey",
+          orderId: order.orderId,
+        });
+        if (assisted) {
+          body.set("attribution", "assisted");
+          body.set("from", from.value);
+          body.set("to", to.value);
+        }
+        var response = await win.fetch(config.url, {
+          method: "POST",
+          credentials: "same-origin",
+          body: body,
+        });
+        var result = await response.json();
+        var data = result.data;
+        if (!result.success || !data || !Array.isArray(data.pages) || (assisted && data.attribution !== "assisted"))
+          throw new Error("Order journey unavailable");
+        var journey = doc.createDocumentFragment();
+        if (assisted) {
+          var click = new Date(data.assistedClickAt || "");
+          var placed = new Date(data.orderPlacedAt || "");
+          if (Number.isNaN(click.getTime()) || Number.isNaN(placed.getTime()))
+            throw new Error("Order journey timing unavailable");
+          journey.append(node(
+            "p",
+            t("The shopper clicked a RetailerBoost ad on {0} and placed this order on {1}, more than 24 hours later. You pay no commission on this order.",
+              click.toLocaleString(t.locale), placed.toLocaleString(t.locale)),
+          ));
+        }
+        if (!data.pages.length) {
+          journey.append(node("p", assisted ? t("No page journey is available for this order.") : t("No attributed page journey is available.")));
+        } else {
+          journey.append(table(
+            [t("Date"), t("Page"), t("Source"), t("From our ads")],
+            data.pages.map(function (item) {
+              return [
+                new Date(item.date).toLocaleString(t.locale),
+                item.path,
+                item.source || item.medium || t("Not recorded"),
+                assisted && item.isAssistingClick ? t("Assisting click") : item.fromOurAds ? t("Yes") : t("No"),
+              ];
+            }),
+          ));
+        }
+        detail.append(journey);
+        state.hidden = true;
+        detail.dataset.loaded = "true";
+      } catch (error) {
+        state.textContent = t("The order journey could not be loaded. Close and reopen to try again.");
+      } finally {
+        delete detail.dataset.loading;
+      }
+    });
+    return detail;
+  }
+  function attributedOrders(data) {
     var exportButton = node("button", t("Download orders CSV"), "rb-button");
     exportButton.onclick = async function () {
       exportButton.disabled = true;
@@ -662,57 +1013,7 @@
           ],
           data.orders.map(function (order) {
             return [
-              (function () {
-                var wrapper = node("div"),
-                  detail = node("details");
-                detail.append(
-                  node("summary", order.orderNumber || order.orderId),
-                );
-                detail.addEventListener("toggle", async function () {
-                  if (!detail.open || detail.dataset.loaded) return;
-                  var state = node("p", t("Loading order journey..."));
-                  detail.append(state);
-                  try {
-                    var response = await win.fetch(config.url, {
-                      method: "POST",
-                      credentials: "same-origin",
-                      body: new URLSearchParams({
-                        action: "retailerboost_portal",
-                        nonce: config.portalNonce,
-                        view: "journey",
-                        orderId: order.orderId,
-                      }),
-                    });
-                    var result = await response.json();
-                    if (!result.success) throw new Error(result.data.message);
-                    state.remove();
-                    detail.dataset.loaded = "true";
-                    if (!result.data.pages.length)
-                      detail.append(
-                        node("p", t("No attributed page journey is available.")),
-                      );
-                    else
-                      detail.append(
-                        table(
-                          [t("Date"), t("Page"), t("Source"), t("From our ads")],
-                          result.data.pages.map(function (item) {
-                            return [
-                              new Date(item.date).toLocaleString(t.locale),
-                              item.path,
-                              item.source || item.medium || t("Not recorded"),
-                              item.fromOurAds ? t("Yes") : t("No"),
-                            ];
-                          }),
-                        ),
-                      );
-                  } catch (error) {
-                    state.textContent =
-                      t("The order journey could not be loaded. Close and reopen to try again.");
-                  }
-                });
-                wrapper.append(detail);
-                return wrapper;
-              })(),
+              orderJourney(order, false),
               dateOnly(order.date),
               money(order.total, order.currency),
               money(order.commission, order.currency),
@@ -744,6 +1045,8 @@
         ),
       );
     }
+  }
+  function orderPagination(data) {
     var paging = node("div", undefined, "rb-pagination");
     var previous = node("button", t("Previous"), "rb-button"),
       next = node("button", t("Next"), "rb-button");
@@ -1270,6 +1573,29 @@
     content.append(countryHolder);
     countryOpportunity(countryHolder, sequence);
     var section = node("div", undefined, "rb-native");
+    if (data.resultsAvailable) showResultsTab();
+    // The finished report as the case for turning on (stores not on only), in the words the Products tab uses.
+    if (data.productPitch) {
+      var pitch = node("section", undefined, "rb-setup-card");
+      pitch.append(node("h4", data.productPitch.headline), node("p", data.productPitch.detail));
+      if (data.productPitch.sampleNotice) pitch.append(node("p", data.productPitch.sampleNotice, "rb-muted"));
+      var review = node("button", t("Review the report"), "rb-button rb-button-primary");
+      review.type = "button";
+      review.addEventListener("click", function () { doc.getElementById("rb-tab-products").click(); });
+      pitch.append(review);
+      section.append(pitch);
+      content.append(section);
+      return;
+    }
+    if (data.resultsAvailable) {
+      var live = node("section", undefined, "rb-setup-card");
+      live.append(node("p", t("See the details we added to your products on Google, and how those products have done since.")));
+      var open = node("button", t("Results"), "rb-button");
+      open.type = "button";
+      open.addEventListener("click", function () { doc.getElementById("rb-tab-results").click(); });
+      live.append(open);
+      section.append(live);
+    }
     var renderer = win.RetailerBoostNativeOnboarding;
     if (!renderer || typeof renderer.renderFeedInterest !== "function" || !renderer.renderFeedInterest({
       localization: config.nativeLocalization,
@@ -1279,7 +1605,7 @@
       save: config.canManagePayments ? saveFeedInterest : null,
       targeted: data.campaignType === "targeted",
       openProducts: function () { doc.getElementById("rb-tab-products").click(); }
-    })) {
+    }) && !data.resultsAvailable) {
       section.append(node("p", "There are no opportunities to review right now.", "rb-muted"));
     }
     content.append(section);
@@ -1346,6 +1672,426 @@
     return action("retailerboost_action", payload);
   }
 
+  function showResultsTab() {
+    var tab = doc.getElementById("rb-tab-results");
+    if (tab) tab.hidden = false;
+  }
+  // One quiet read when the page opens: the Results tab appears only once something we added is live.
+  async function revealResults() {
+    try {
+      var response = await win.fetch(config.url, {
+        method: "POST",
+        credentials: "same-origin",
+        body: new URLSearchParams({ action: "retailerboost_portal", nonce: config.portalNonce, view: "results" }),
+      });
+      var result = await response.json();
+      if (result.success && result.data && result.data.view && result.data.view.available) showResultsTab();
+    } catch (error) {}
+  }
+  function resultsRows(items) {
+    return table(
+      [t("Product"), t("Details we added"), t("On Google since"), t("Google status")],
+      items.map(function (item) {
+        return [
+          item.productTitle + (item.variantLabel ? " · " + item.variantLabel : ""),
+          item.details.map(function (detail) { return detail.label + ": " + detail.value; }).join(", "),
+          item.liveSince ? dateOnly(item.liveSince) : "",
+          item.google ? item.google.label + (item.google.issue ? " (" + item.google.issue + ")" : "") : "",
+        ];
+      }),
+    );
+  }
+  function results(data) {
+    var summary = data && data.view;
+    if (!summary || !summary.available) {
+      content.append(node("p", t("Nothing to show yet."), "rb-muted"));
+      return;
+    }
+    showResultsTab();
+    var copy = summary.copy;
+    content.append(node("h3", copy.headline), node("p", copy.detail, "rb-muted"));
+    if (summary.details.length) {
+      content.append(node("h4", copy.detailsTitle));
+      var details = node("div", undefined, "rb-metrics");
+      summary.details.forEach(function (detail) {
+        details.append(metric(detail.label, detail.products.toLocaleString()));
+      });
+      content.append(details);
+    }
+    if (summary.google) {
+      content.append(node("h4", copy.googleTitle), node("p", copy.googleDetail, "rb-muted"));
+      var google = node("div", undefined, "rb-metrics");
+      google.append(
+        metric(t("Eligible"), summary.google.eligible.toLocaleString()),
+        metric(t("Limited"), summary.google.limited.toLocaleString()),
+        metric(t("Not eligible"), summary.google.notEligible.toLocaleString()),
+      );
+      content.append(google);
+    }
+    content.append(node("h4", copy.performanceTitle), node("p", copy.performanceDetail, "rb-muted"));
+    if (summary.performance) {
+      var shown = function (value) { return value === null ? t("Not measured") : value.toLocaleString(); };
+      var before = summary.performance.before, since = summary.performance.since;
+      content.append(
+        table(
+          ["", t("Before"), t("Since")],
+          [
+            [t("Impressions"), shown(before.impressions), shown(since.impressions)],
+            [t("Clicks"), shown(before.clicks), shown(since.clicks)],
+            [t("Orders"), shown(before.orders), shown(since.orders)],
+          ],
+        ),
+      );
+    }
+    content.append(node("h4", copy.productsTitle));
+    var list = node("div");
+    list.append(resultsRows(data.items || []));
+    content.append(list);
+    var cursor = data.nextCursor;
+    if (cursor) {
+      var more = node("button", t("Load more products"), "rb-button");
+      more.type = "button";
+      more.addEventListener("click", async function () {
+        more.disabled = true;
+        try {
+          var next = await action("retailerboost_action", { action: "products.results", cursor: cursor });
+          list.append(resultsRows((next && next.items) || []));
+          cursor = next && next.nextCursor;
+          if (!cursor) more.remove();
+        } catch (error) {
+          var notice = node("p", error.message, "rb-notice");
+          notice.setAttribute("role", "alert");
+          list.append(notice);
+        } finally {
+          more.disabled = false;
+        }
+      });
+      content.append(more);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Product optimization Settings. Every fixed sentence comes from the server
+  // (item.settingsText, built from lib/feed-optimization-status.ts); the "What
+  // changes" lines are describeSettingsChange, ported here and checked against
+  // the original by lib/__tests__/woocommerce-settings.test.ts.
+  // ---------------------------------------------------------------------------
+  var DETAIL_ORDER = ["brand", "color", "size", "material", "pattern"];
+  var IDENTIFIER_NAMES = { gtin: "GTIN", mpn: "MPN" };
+  function joinNames(names, last) {
+    if (names.length <= 1) return names.join("");
+    return names.slice(0, -1).join(", ") + " " + (last || "and") + " " + names[names.length - 1];
+  }
+  function describeSettingsChange(settings, draft, on) {
+    var labels = {};
+    settings.details.forEach(function (d) { labels[d.field] = d.label; });
+    var label = function (field) { return labels[field].toLowerCase(); };
+    var wasOff = settings.details.filter(function (d) { return !d.included; }).map(function (d) { return d.field; });
+    var wasUnasked = settings.identifiers.filter(function (i) { return !i.asked; }).map(function (i) { return i.field; });
+    var switchedOff = DETAIL_ORDER.filter(function (f) { return draft.excludedDetails.indexOf(f) !== -1 && wasOff.indexOf(f) === -1; });
+    var switchedOn = DETAIL_ORDER.filter(function (f) { return draft.excludedDetails.indexOf(f) === -1 && wasOff.indexOf(f) !== -1; });
+    var askOff = ["gtin", "mpn"].filter(function (f) { return draft.unaskedIdentifiers.indexOf(f) !== -1 && wasUnasked.indexOf(f) === -1; });
+    var askOn = ["gtin", "mpn"].filter(function (f) { return draft.unaskedIdentifiers.indexOf(f) === -1 && wasUnasked.indexOf(f) !== -1; });
+    var none = switchedOff.length + switchedOn.length + askOff.length + askOn.length === 0;
+    var needsConsent = on && settings.widenNeedsConsent && switchedOn.length > 0;
+    var lines = [];
+    var removing = [];
+    switchedOff.forEach(function (field) {
+      var live = on ? settings.liveCounts[field] || 0 : 0;
+      if (live > 0) {
+        removing.push(field);
+        lines.push("We stop adding " + label(field) + ", and remove the " + label(field) + " we added to " + live.toLocaleString("en-US") + " product " + (live === 1 ? "variant" : "variants") + ". " + labels[field] + " from your own product data is not touched.");
+      } else {
+        lines.push(on ? "We stop adding " + label(field) + "." : "We will not add " + label(field) + ".");
+      }
+    });
+    if (switchedOn.length > 0 && !needsConsent) {
+      var names = joinNames(switchedOn.map(label));
+      lines.push(on ? "We add " + names + " again where missing." : "We will add " + names + " where missing, once product optimization is on.");
+    }
+    var reportOff = switchedOff.map(label).concat(askOff.map(function (f) { return IDENTIFIER_NAMES[f]; }));
+    var reportOn = switchedOn.map(label).concat(askOn.map(function (f) { return IDENTIFIER_NAMES[f]; }));
+    if (reportOff.length > 0) lines.push("Your report stops showing missing " + joinNames(reportOff) + ".");
+    if (reportOn.length > 0) lines.push("Your report shows missing " + joinNames(reportOn) + " again.");
+    if (!none) {
+      if (!on) lines.push("Nothing changes at Google: product optimization is not on.");
+      else if (removing.length > 0) lines.push("Google may take time to show the change.");
+      else if (switchedOff.length === 0 && switchedOn.length === 0) lines.push("Nothing changes at Google.");
+    }
+    var saveLabel = removing.length > 0 ? "Save and remove " + joinNames(removing.map(label)) : "Save";
+    return { switchedOff: switchedOff, switchedOn: switchedOn, askOff: askOff, askOn: askOn, none: none, needsConsent: needsConsent, lines: lines, saveLabel: saveLabel };
+  }
+  function copyTextOffered(item) {
+    return (item.fieldGroups || []).filter(function (g) { return (g.group === "title" || g.group === "description") && g.supported; }).map(function (g) { return g.group; });
+  }
+  function groupsForMethod(item, method, copyText) {
+    var supported = (item.fieldGroups || []).filter(function (g) { return g.supported; }).map(function (g) { return g.group; });
+    var details = supported.indexOf("attributes") !== -1 ? ["attributes"] : [];
+    if (method === "existing") return details;
+    var text = copyText.filter(function (g) { return (g === "title" || g === "description") && supported.indexOf(g) !== -1; });
+    if (!text.length) return [];
+    return ["title", "description", "attributes"].filter(function (g) { return text.indexOf(g) !== -1 || details.indexOf(g) !== -1; });
+  }
+  function findOption(options, groups) {
+    var key = groups.join(",");
+    return (options || []).filter(function (o) { return ["title", "description", "attributes"].filter(function (g) { return o.fieldGroups.indexOf(g) !== -1; }).join(",") === key; })[0] || null;
+  }
+  function checkbox(text, checked, onChange) {
+    var label = node("label", undefined, "rb-field rb-inline");
+    var input = node("input");
+    input.type = "checkbox";
+    input.checked = checked;
+    input.onchange = function () { onChange(input.checked); };
+    label.append(input, doc.createTextNode(text));
+    return label;
+  }
+  function radio(name, text, body, checked, onChange) {
+    var label = node("label", undefined, "rb-field rb-inline");
+    var input = node("input");
+    input.type = "radio";
+    input.name = name;
+    input.checked = checked;
+    input.onchange = function () { if (input.checked) onChange(); };
+    var words = node("span");
+    words.append(node("strong", text), node("span", body, "rb-muted rb-block"));
+    label.append(input, words);
+    return label;
+  }
+  function policyVersionOf(result) {
+    var view = result && result.data && typeof result.data.policyVersion === "number" ? result.data : result;
+    return view && typeof view.policyVersion === "number" ? view.policyVersion : null;
+  }
+  /**
+   * An agreement inside Settings. `before`, when given, is saved first (switching details off needs no
+   * agreement) and the agreement is then sent against the version that save returned.
+   */
+  function consentBlock(disclosure, payload, before) {
+    var box = node("div", undefined, "rb-setup-card");
+    box.append(node("h4", disclosure.title));
+    disclosure.paragraphs.forEach(function (text) { box.append(node("p", text)); });
+    var authorized = false;
+    var grant = node("button", disclosure.submitLabel, "rb-button");
+    grant.type = "button";
+    grant.disabled = true;
+    grant.addEventListener("click", async function () {
+      grant.disabled = true;
+      grant.setAttribute("aria-busy", "true");
+      try {
+        var version = before ? policyVersionOf(await action("retailerboost_action", before())) : null;
+        await action("retailerboost_action", typeof payload === "function" ? payload(version) : payload);
+        await load();
+      } catch (error) {
+        var notice = node("p", error.message, "rb-notice");
+        notice.setAttribute("role", "alert");
+        box.prepend(notice);
+        grant.disabled = !authorized;
+      } finally {
+        grant.removeAttribute("aria-busy");
+      }
+    });
+    box.append(checkbox(disclosure.authorizationLabel, false, function (on) { authorized = on; grant.disabled = !on; }), grant);
+    return box;
+  }
+  function copyWarning(text) {
+    var box = node("div", undefined, "rb-notice");
+    box.append(node("strong", text.copy.copyWarningTitle));
+    var list = node("ul");
+    [text.copy.copyNoHistory, text.copyOwnCampaigns].forEach(function (line) { list.append(node("li", line)); });
+    box.append(list);
+    return box;
+  }
+  function settingsCard(item, choice, onMethodChange) {
+    var settings = item.settings, text = item.settingsText, copy = text.copy;
+    var on = item.consent.status === "enabled";
+    var card = node("section", undefined, "rb-setup-card");
+    card.id = "rb-product-settings";
+    card.append(node("h3", copy.title), node("p", on ? copy.descriptionOn : copy.descriptionNotOn, "rb-muted"));
+
+    var how = node("div");
+    card.append(node("h4", copy.methodLabel), how);
+    function renderHow() {
+      how.replaceChildren();
+      if (!settings.copyOffered || on) {
+        var copyOn = settings.method === "copy";
+        how.append(
+          node("p", (copyOn ? copy.copyTitle : copy.existingTitle) + (copyOn ? "" : " (" + copy.recommended + ")")),
+          node("p", copyOn ? text.copyOnBody : copy.existingBody, "rb-muted"),
+        );
+        if (on && config.canManagePayments && item.consent.canChange && settings.editable) {
+          var other = settings.method === "copy" ? "existing" : "copy";
+          var target = findOption(item.disclosureOptions, groupsForMethod(item, other, copyTextOffered(item)));
+          if (target) {
+            var change = node("details");
+            change.append(node("summary", copy.change + ": " + (other === "copy" ? copy.copyTitle : copy.existingTitle)));
+            if (other === "copy") change.append(copyWarning(text));
+            change.append(
+              consentBlock(target.disclosure, {
+                action: "products.consent",
+                expectedPolicyVersion: item.policyVersion,
+                idempotencyKey: requestKey(),
+                fieldGroups: target.fieldGroups,
+                disclosureVersion: target.disclosure.version,
+                disclosureHash: target.disclosureHash,
+                authorized: true,
+              }),
+            );
+            how.append(change);
+          }
+        }
+        return;
+      }
+      how.append(
+        radio("rb-how", copy.existingTitle + " (" + copy.recommended + ")", copy.existingBody, choice.method === "existing", function () {
+          choice.method = "existing";
+          renderHow();
+          onMethodChange();
+        }),
+        radio("rb-how", copy.copyTitle, copy.copyChoiceBody, choice.method === "copy", function () {
+          choice.method = "copy";
+          renderHow();
+          onMethodChange();
+        }),
+      );
+      if (choice.method === "copy") {
+        var carries = node("fieldset");
+        carries.append(node("legend", copy.copyCarriesLegend));
+        copyTextOffered(item).forEach(function (group) {
+          carries.append(
+            checkbox(group === "title" ? copy.copyTitles : copy.copyDescriptions, choice.copyText.indexOf(group) !== -1, function (checked) {
+              choice.copyText = copyTextOffered(item).filter(function (g) { return g === group ? checked : choice.copyText.indexOf(g) !== -1; });
+              onMethodChange();
+            }),
+          );
+        });
+        carries.append(node("p", copy.copyCarriesNote, "rb-muted"));
+        how.append(carries, copyWarning(text));
+      }
+      how.append(node("p", copy.methodNotOnNote, "rb-muted"));
+    }
+    renderHow();
+
+    card.append(node("h4", copy.detailsLabel));
+    text.summary.forEach(function (line) { card.append(node("p", line.label + " " + line.value)); });
+    if (!settings.editable) card.append(node("p", copy.notEditable, "rb-muted"));
+    if (!config.canManagePayments || !settings.editable) return card;
+
+    var draft = {
+      excludedDetails: settings.details.filter(function (d) { return !d.included; }).map(function (d) { return d.field; }),
+      unaskedIdentifiers: settings.identifiers.filter(function (i) { return !i.asked; }).map(function (i) { return i.field; }),
+    };
+    var editor = node("details");
+    editor.append(node("summary", copy.change));
+    var details = node("fieldset");
+    details.append(node("legend", copy.detailsLegend), node("p", copy.detailsHelp, "rb-muted"));
+    settings.details.forEach(function (d) {
+      details.append(checkbox(d.label, d.included, function (checked) {
+        draft.excludedDetails = DETAIL_ORDER.filter(function (f) { return f === d.field ? !checked : draft.excludedDetails.indexOf(f) !== -1; });
+        renderChange();
+      }));
+    });
+    var identifiers = node("fieldset");
+    identifiers.append(node("legend", copy.identifiersLegend), node("p", copy.identifiersHelp, "rb-muted"));
+    settings.identifiers.forEach(function (i) {
+      identifiers.append(checkbox(i.label, i.asked, function (checked) {
+        draft.unaskedIdentifiers = ["gtin", "mpn"].filter(function (f) { return f === i.field ? !checked : draft.unaskedIdentifiers.indexOf(f) !== -1; });
+        renderChange();
+      }));
+    });
+    var outcome = node("div");
+    editor.append(details, identifiers, outcome);
+    card.append(editor);
+
+    function renderChange() {
+      outcome.replaceChildren();
+      var change = describeSettingsChange(settings, draft, on);
+      if (change.none) {
+        outcome.append(node("p", copy.noChange, "rb-muted"));
+        return;
+      }
+      var box = node("div", undefined, "rb-notice");
+      box.setAttribute("role", "status");
+      box.append(node("strong", copy.whatChanges));
+      var list = node("ul");
+      change.lines.forEach(function (line) { list.append(node("li", line)); });
+      box.append(list);
+      outcome.append(box);
+      var keepOff = DETAIL_ORDER.filter(function (f) { return draft.excludedDetails.indexOf(f) !== -1 || change.switchedOn.indexOf(f) !== -1; });
+      var detailsPayload = function (excluded) {
+        return { action: "products.details", expectedPolicyVersion: item.policyVersion, idempotencyKey: requestKey(), excludedFields: excluded, unaskedIdentifiers: draft.unaskedIdentifiers.slice() };
+      };
+      if (!change.needsConsent) {
+        outcome.append(actionButton(change.saveLabel, "retailerboost_action", function () { return detailsPayload(draft.excludedDetails.slice()); }));
+        outcome.append(node("p", copy.footnote, "rb-muted"));
+        return;
+      }
+      var wanted = change.switchedOn.join(",");
+      var option = (settings.detailChangeOptions || []).filter(function (o) { return o.added.join(",") === wanted; })[0];
+      if (!option) {
+        outcome.append(node("p", settings.widenBlockedReason || copy.widenBlocked, "rb-muted"));
+        return;
+      }
+      var narrowFirst = change.switchedOff.length + change.askOff.length + change.askOn.length > 0;
+      outcome.append(
+        consentBlock(
+          option.disclosure,
+          function (savedVersion) {
+            return {
+              action: "products.consent",
+              expectedPolicyVersion: savedVersion === null ? item.policyVersion : savedVersion,
+              idempotencyKey: requestKey(),
+              fieldGroups: item.consent.fieldGroups,
+              // What stays off after this save: the details switched off now stay off too.
+              excludedFields: draft.excludedDetails.slice(),
+              disclosureVersion: option.disclosure.version,
+              disclosureHash: option.disclosureHash,
+              authorized: true,
+            };
+          },
+          narrowFirst ? function () { return detailsPayload(keepOff); } : null,
+        ),
+      );
+    }
+    renderChange();
+    return card;
+  }
+  function turnOnCard(item, choice) {
+    var card = node("section", undefined, "rb-setup-card");
+    function render() {
+      card.replaceChildren();
+      var groups = groupsForMethod(item, choice.method, choice.copyText);
+      var option = groups.length ? findOption(item.disclosureOptions, groups) : null;
+      var copy = item.settingsText ? item.settingsText.copy : null;
+      if (!option) {
+        card.append(node("p", copy ? (choice.method === "copy" ? copy.chooseCopyText : copy.noOtherWay) : "Not available right now.", "rb-muted"));
+        return;
+      }
+      card.append(node("h3", option.disclosure.title));
+      option.disclosure.paragraphs.forEach(function (text) { card.append(node("p", text)); });
+      if (copy) {
+        var summary = node("p", undefined, "rb-notice");
+        summary.append(node("strong", choice.method === "copy" ? copy.copyTitle : copy.existingTitle));
+        var detailsLine = item.settingsText.summary[0];
+        if (groups.indexOf("attributes") !== -1 && detailsLine) summary.append(doc.createTextNode(" · " + detailsLine.label + " " + detailsLine.value));
+        var link = node("a", copy.changeSettings, "rb-link");
+        link.href = "#rb-product-settings";
+        summary.append(doc.createTextNode(" "), link);
+        card.append(summary);
+      }
+      var grant = actionButton(option.disclosure.submitLabel, "retailerboost_action", {
+        action: "products.consent",
+        expectedPolicyVersion: item.policyVersion,
+        idempotencyKey: requestKey(),
+        fieldGroups: option.fieldGroups,
+        disclosureVersion: option.disclosure.version,
+        disclosureHash: option.disclosureHash,
+        authorized: true,
+      });
+      grant.disabled = true;
+      card.append(checkbox(option.disclosure.authorizationLabel, false, function (on) { grant.disabled = !on; }), grant);
+    }
+    render();
+    return { card: card, render: render };
+  }
   function products(data) {
     var item = data.view;
     if (!item) {
@@ -1358,6 +2104,19 @@
       node("h3", item.copy.headline),
       node("p", item.copy.detail, "rb-muted"),
     );
+    if (data.resultsAvailable) showResultsTab();
+    // Settings: how we apply and which details, right under the status (lib/feed-optimization-status.ts SETTINGS_COPY).
+    var choice = { method: "existing", copyText: copyTextOffered(item) };
+    var turnOn = config.canManagePayments && item.disclosureOptions && item.disclosureOptions.length && item.consent.status !== "enabled" ? turnOnCard(item, choice) : null;
+    if (item.settings && item.settingsText) {
+      content.append(
+        settingsCard(item, choice, function () {
+          if (turnOn) turnOn.render();
+        }),
+      );
+    }
+    // Only when the suggestions are a sample smaller than what we checked.
+    if (item.sampleNotice) content.append(node("p", item.sampleNotice));
     if (item.counts) {
       var counts = node("div", undefined, "rb-metrics");
       [
@@ -1408,46 +2167,6 @@
         ),
       );
     });
-    if (
-      config.canManagePayments &&
-      item.detailFieldsEditable &&
-      item.detailFields
-    ) {
-      var details = node("details", undefined, "rb-setup-card");
-      details.append(node("summary", "Product details to include"));
-      var fields = item.detailFields.map(function (field) {
-        var label = node("label", undefined, "rb-field"),
-          input = node("input");
-        input.type = "checkbox";
-        input.checked = field.included;
-        if (!field.included && item.consent.status === "enabled")
-          input.disabled = true;
-        label.append(input, doc.createTextNode(field.label));
-        details.append(label);
-        return { field: field.field, input: input };
-      });
-      details.append(
-        actionButton(
-          "Save product detail choices",
-          "retailerboost_action",
-          function () {
-            return {
-              action: "products.details",
-              expectedPolicyVersion: item.policyVersion,
-              idempotencyKey: requestKey(),
-              excludedFields: fields
-                .filter(function (field) {
-                  return !field.input.checked;
-                })
-                .map(function (field) {
-                  return field.field;
-                }),
-            };
-          },
-        ),
-      );
-      content.append(details);
-    }
     productReport(item);
     if (item.lastVerifiedAt)
       content.append(
@@ -1491,67 +2210,7 @@
         );
         content.append(prepare);
       }
-      if (item.disclosureOptions && item.disclosureOptions.length) {
-        var review = node("details", undefined, "rb-setup-card");
-        review.append(node("summary", "Choose product improvements"));
-        var select = node("select");
-        select.setAttribute("aria-label", "Product improvements to apply");
-        var groupLabels = {
-          title: "Product titles",
-          description: "Descriptions",
-          attributes: "Missing product details",
-        };
-        item.disclosureOptions.forEach(function (option, index) {
-          var choice = node(
-            "option",
-            option.fieldGroups
-              .map(function (group) {
-                return groupLabels[group] || group;
-              })
-              .join(" + "),
-          );
-          choice.value = index;
-          select.append(choice);
-        });
-        var disclosure = node("div");
-        review.append(select, disclosure);
-        content.append(review);
-        function showDisclosure() {
-          var option = item.disclosureOptions[Number(select.value)];
-          disclosure.replaceChildren(node("h4", option.disclosure.title));
-          option.disclosure.paragraphs.forEach(function (text) {
-            disclosure.append(node("p", text));
-          });
-          var label = node("label", undefined, "rb-field");
-          var check = node("input");
-          check.type = "checkbox";
-          label.append(
-            check,
-            doc.createTextNode(option.disclosure.authorizationLabel),
-          );
-          var key = requestKey();
-          var grant = actionButton(
-            option.disclosure.submitLabel,
-            "retailerboost_action",
-            {
-              action: "products.consent",
-              expectedPolicyVersion: item.policyVersion,
-              idempotencyKey: key,
-              fieldGroups: option.fieldGroups,
-              disclosureVersion: option.disclosure.version,
-              disclosureHash: option.disclosureHash,
-              authorized: true,
-            },
-          );
-          grant.disabled = true;
-          check.onchange = function () {
-            grant.disabled = !check.checked;
-          };
-          disclosure.append(label, grant);
-        }
-        select.onchange = showDisclosure;
-        showDisclosure();
-      }
+      if (turnOn) content.append(turnOn.card);
       if (item.copy.canTurnOff) {
         var remove = node("section", undefined, "rb-setup-card");
         remove.append(
@@ -3042,6 +3701,8 @@
     });
     filters.hidden = ["overview", "orders", "funding"].indexOf(view) === -1;
     searchLabel.hidden = view !== "orders";
+    orderTypeLabel.hidden = view !== "orders";
+    if (view === "orders") win.history.replaceState(null, "", ordersHash(orderType.value));
     try {
       if (view === "help") {
         content.replaceChildren();
@@ -3062,6 +3723,8 @@
         page: String(page),
         search: search.value,
       });
+      var assisted = view === "orders" && orderType.value === "assisted";
+      if (assisted) body.set("attribution", "assisted");
       var response = await win.fetch(config.url, {
         method: "POST",
         credentials: "same-origin",
@@ -3073,6 +3736,8 @@
         throw new Error(
           (result.data && result.data.message) || t("Unable to load this view."),
         );
+      if (assisted && (!result.data || result.data.attribution !== "assisted"))
+        throw new Error(t("Assisted orders are temporarily unavailable. Please refresh."));
       content.replaceChildren();
       ({
         overview: overview,
@@ -3080,6 +3745,7 @@
         insights: insights,
         opportunities: opportunities,
         products: products,
+        results: results,
         countries: countries,
         billing: billing,
         funding: funding,
@@ -3142,4 +3808,6 @@
       }
     });
   } else load();
+  revealResults();
+  initDiscoverySurvey();
 })(window, document);
